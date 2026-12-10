@@ -1,0 +1,128 @@
+{
+  "mode": "dummy",
+  "previewNotice": {
+    "title": "Mode pratinjau.",
+    "message": "Angka dan transaksi berikut hanya data contoh, bukan data keuangan aktual."
+  },
+  "summaryCards": [
+    {
+      "label": "Saldo kas",
+      "icon": "◉",
+      "iconClass": "green",
+      "value": "Rp 248,6 jt",
+      "trend": {
+        "tone": "positive",
+        "value": "↗ 8,2%",
+        "comparison": "dibanding bulan lalu"
+      }
+    },
+    {
+      "label": "Pemasukan bulan ini",
+      "icon": "↙",
+      "iconClass": "gold",
+      "value": "Rp 186,4 jt",
+      "trend": {
+        "tone": "positive",
+        "value": "↗ 5,4%",
+        "comparison": "dibanding bulan lalu"
+      }
+    },
+    {
+      "label": "Pengeluaran bulan ini",
+      "icon": "↗",
+      "iconClass": "coral",
+      "value": "Rp 92,8 jt",
+      "trend": {
+        "tone": "negative",
+        "value": "↗ 2,1%",
+        "comparison": "dibanding bulan lalu"
+      }
+    },
+    {
+      "label": "Piutang berjalan",
+      "icon": "◷",
+      "iconClass": "blue",
+      "value": "Rp 54,2 jt",
+      "detail": "12 transaksi belum lunas"
+    }
+  ],
+  "cashFlow": {
+    "subtitle": "Pemasukan dan pengeluaran · 6 bulan terakhir",
+    "chartLabel": "Grafik arus kas contoh",
+    "incomeLabel": "Pemasukan",
+    "expenseLabel": "Pengeluaran",
+    "periodOptions": [
+      "6 bulan terakhir",
+      "Tahun ini"
+    ],
+    "months": [
+      { "month": "Jan", "income": 54, "expense": 35 },
+      { "month": "Feb", "income": 68, "expense": 43 },
+      { "month": "Mar", "income": 48, "expense": 38 },
+      { "month": "Apr", "income": 78, "expense": 52 },
+      { "month": "Mei", "income": 62, "expense": 45 },
+      { "month": "Jun", "income": 88, "expense": 58 }
+    ]
+  },
+  "balance": {
+    "subtitle": "Posisi kas contoh",
+    "total": "Rp 248,6 jt",
+    "availableLabel": "Saldo tersedia",
+    "accounts": [
+      {
+        "name": "Kas operasional",
+        "value": "Rp 84,2 jt",
+        "dotClass": "account-dot"
+      },
+      {
+        "name": "Bank BCA",
+        "value": "Rp 126,8 jt",
+        "dotClass": "account-dot dot-gold"
+      },
+      {
+        "name": "Bank Mandiri",
+        "value": "Rp 37,6 jt",
+        "dotClass": "account-dot dot-blue"
+      }
+    ]
+  },
+  "transactions": {
+    "subtitle": "Catatan aktivitas keuangan contoh",
+    "rows": [
+      {
+        "name": "Penjualan bibit kelapa",
+        "id": "TRX-2406-018",
+        "category": "Penjualan",
+        "date": "18 Jun 2026",
+        "status": "Lunas",
+        "amount": "+ Rp 12.500.000",
+        "incoming": true
+      },
+      {
+        "name": "Pembelian pupuk organik",
+        "id": "TRX-2406-017",
+        "category": "Operasional",
+        "date": "17 Jun 2026",
+        "status": "Lunas",
+        "amount": "− Rp 4.250.000"
+      },
+      {
+        "name": "Perawatan kendaraan kebun",
+        "id": "TRX-2406-016",
+        "category": "Perawatan",
+        "date": "15 Jun 2026",
+        "status": "Menunggu",
+        "amount": "− Rp 1.800.000"
+      },
+      {
+        "name": "Penjualan hasil panen",
+        "id": "TRX-2406-015",
+        "category": "Penjualan",
+        "date": "13 Jun 2026",
+        "status": "Lunas",
+        "amount": "+ Rp 8.750.000",
+        "incoming": true
+      }
+    ]
+  }
+}

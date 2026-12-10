@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d2b">
+  <title>Perkebunan | Bumi Surya Farm</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/petugas.js" defer></script>
+</head>
+<body data-page="perkebunan">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="publik.html"><img src="img/logo.png" alt="Bumi Surya Farm"><span>OPERASIONAL</span></a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="keuangan.html" data-nav="keuangan"><span class="nav-icon">▦</span>Keuangan</a>
+        <a href="perkebunan.html" data-nav="perkebunan"><span class="nav-icon">♧</span>Perkebunan</a>
+        <a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a>
+        <a href="petugas.html" data-nav="petugas"><span class="nav-icon">⌖</span>Petugas</a>
+        <a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" href="login.html"><span class="nav-icon">↪</span>Keluar / Login</a>
+        <p>Data pohon tersimpan di database.</p>
+      </div>
+    </aside>
+    <main class="main-area" data-farm-dashboard>
+      <header class="topbar">
+        <button class="menu-toggle" data-menu-toggle aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Bumi Surya Farm <span>/</span> Perkebunan</div>
+        <div class="topbar-user"><span class="avatar avatar-leaf">BS</span><span><b>Admin Kebun</b><small>Perkebunan</small></span></div>
+      </header>
+      <div class="page-content">
+        <div class="page-heading">
+          <div><p class="eyebrow">MANAJEMEN LAHAN</p><h1>Dashboard Perkebunan</h1><p class="subheading">Kelola data dan pantau kondisi pohon.</p></div>
+          <div class="tree-toolbar">
+            <button class="button button-outline" data-action="scan">▦ <span>Scan QR</span></button>
+            <button class="button button-primary" data-action="add-tree">＋ <span>Tambah pohon</span></button>
+          </div>
+        </div>
+        <div class="notice"><span>ⓘ</span><p><b>Pohon tersimpan ke database; jadwal tugas tersimpan di arsip harian.</b> Data blok, panen, dan riwayat kesehatan memerlukan tabel tambahan.</p></div>
+        <p class="farm-message" data-farm-message role="status" aria-live="polite"></p>
+        <section class="stat-grid stat-grid-four" aria-label="Ringkasan pohon">
+          <article class="stat-card"><div class="stat-top"><span>Total pohon</span><span class="stat-icon green">♧</span></div><strong data-stat-total>—</strong><small class="muted">terdaftar dalam sistem</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Sehat</span><span class="stat-icon green">✓</span></div><strong data-stat-healthy>—</strong><small class="muted">status pemantauan</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Sakit</span><span class="stat-icon gold">!</span></div><strong data-stat-sick>—</strong><small class="muted">perlu pemeriksaan</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Mati</span><span class="stat-icon coral">⌕</span></div><strong data-stat-dead>—</strong><small class="muted">perlu tindak lanjut</small></article>
+        </section>
+        <section class="content-grid">
+          <article class="panel health-panel">
+            <div class="panel-heading"><div><h2>Kondisi pohon</h2><p>Ringkasan berdasarkan status saat ini</p></div></div>
+            <div class="health-summary">
+              <div class="donut" data-health-donut><div><b data-health-percent>—</b><small>sehat</small></div></div>
+              <div class="health-legend">
+                <div><i class="legend-dot income"></i><span>Sehat</span><b data-legend-healthy>—</b></div>
+                <div><i class="legend-dot warning"></i><span>Sakit</span><b data-legend-sick>—</b></div>
+                <div><i class="legend-dot danger"></i><span>Mati</span><b data-legend-dead>—</b></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel farm-tools">
+            <div class="panel-heading"><div><h2>Pemantauan lapangan</h2><p>Catat lokasi dan dokumentasi pohon</p></div></div>
+            <p>Gunakan lokasi GPS saat memperbarui data pohon. Pindai QR yang berisi ID numerik atau cari pohon melalui ID dan varietas.</p>
+            <button class="button button-outline" data-action="export-trees">Unduh daftar CSV</button>
+          </article>
+        </section>
+        <section class="panel task-schedule" id="jadwal-tugas" data-task-dashboard>
+          <div class="panel-heading"><div><h2>Jadwal &amp; tugas kebun</h2><p>Rencana kegiatan petugas lapangan</p></div><div class="task-schedule-tools"><label>Tanggal<input type="date" data-task-date></label><button class="button button-primary" type="button" data-task-add>＋ Tambah tugas</button></div></div>
+          <p class="task-message" data-task-message role="status" aria-live="polite"></p>
+          <div class="task-list" data-task-list><p class="task-empty">Memuat jadwal tugas...</p></div>
+          <div class="task-list-footer"><span data-task-count>0 jadwal</span><span>Tugas tersimpan di arsip harian.</span></div>
+        </section>
+        <section class="panel table-panel">
+          <div class="panel-heading">
+            <div><h2>Data pohon</h2><p>Data dari tabel pohon · urut ID terbaru</p></div>
+            <div class="tree-filters">
+              <label class="search-box">⌕ <input type="search" placeholder="Cari ID atau varietas..." data-tree-search></label>
+              <select aria-label="Filter status pohon" data-tree-status>
+                <option value="">Semua status</option><option>Sehat</option><option>Sakit</option><option>Mati</option>
+              </select>
+              <button class="button button-outline" data-action="reload-trees" aria-label="Muat ulang data">↻</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>VARIETAS</th><th>STATUS</th><th>TINGGI (M)</th><th>LINGKAR DAHAN</th><th>pH</th><th>KELEMBAPAN</th><th>AKSI</th></tr></thead>
+              <tbody data-tree-table><tr><td colspan="8">Memuat data pohon...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <footer class="page-footer">© 2026 PT Bumi Surya Farm <span>Modul perkebunan · data pohon tersambung ke database</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="tree-dialog" data-tree-dialog aria-labelledby="tree-dialog-title">
+    <form data-tree-form>
+      <div class="dialog-heading"><div><p class="eyebrow">DATA POHON</p><h2 id="tree-dialog-title">Tambah pohon</h2></div><button type="button" class="dialog-close" data-dialog-close aria-label="Tutup">×</button></div>
+      <input type="hidden" name="id">
+      <div class="tree-form-grid">
+        <label>Nama varietas *<input name="nama_varietas" maxlength="100" required placeholder="Contoh: Durian Montong"></label>
+        <label>Status<select name="status"><option>Sehat</option><option>Sakit</option><option>Mati</option></select></label>
+        <label>Lingkar dahan (cm)<input name="lingkar_dahan" type="number" min="0" step="0.01"></label>
+        <label>Tinggi (m)<input name="tinggi" type="number" min="0" step="0.01"></label>
+        <label>pH tanah<input name="ph" type="number" min="0" max="14" step="0.01"></label>
+        <label>Kelembapan (%)<input name="kelembapan" type="number" min="0" max="100" step="0.01"></label>
+        <label>Longitude<input name="longitude" type="number" min="-180" max="180" step="0.00000001"></label>
+        <label>Latitude<input name="lattitude" type="number" min="-90" max="90" step="0.00000001"></label>
+        <label class="tree-form-wide">Dokumentasi (path/URL)<input name="dokumentasi" maxlength="255" placeholder="/uploads/pohon-123.jpg"></label>
+      </div>
+      <p class="form-feedback" data-tree-form-message aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-outline" data-geolocate>Ambil lokasi GPS</button>
+        <span></span>
+        <button type="button" class="button button-outline" data-dialog-close>Batal</button>
+        <button type="submit" class="button button-primary">Simpan pohon</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="tree-dialog scan-dialog" data-scan-dialog aria-labelledby="scan-dialog-title">
+    <div class="dialog-heading"><div><p class="eyebrow">PEMANTAUAN LAPANGAN</p><h2 id="scan-dialog-title">Pindai QR pohon</h2></div><button type="button" class="dialog-close" data-dialog-close aria-label="Tutup">×</button></div>
+    <video data-scan-video playsinline aria-label="Kamera pemindai QR"></video>
+    <p class="form-feedback" data-scan-status aria-live="polite">Arahkan kamera ke kode QR yang berisi ID pohon.</p>
+    <form data-scan-manual-form><label>Masukkan ID pohon<input name="id" inputmode="numeric" required placeholder="Contoh: 123"></label><button class="button button-primary" type="submit">Cari pohon</button></form>
+  </dialog>
+
+  <dialog class="tree-dialog task-dialog" data-task-dialog aria-labelledby="task-dialog-title">
+    <form data-task-form>
+      <div class="dialog-heading"><div><p class="eyebrow">JADWAL LAPANGAN</p><h2 id="task-dialog-title">Tambah tugas</h2></div><button type="button" class="dialog-close" data-task-close aria-label="Tutup">×</button></div>
+      <input type="hidden" name="id">
+      <div class="tree-form-grid">
+        <label class="tree-form-wide">Kegiatan *<input name="kegiatan" required maxlength="150" placeholder="Contoh: Pemupukan rutin"></label>
+        <label>Tanggal *<input name="tanggal" type="date" required></label>
+        <label>Status<select name="status"><option value="MENUNGGU">Menunggu</option><option value="BERJALAN">Berjalan</option><option value="SELESAI">Selesai</option><option value="TERTUNDA">Tertunda</option><option value="DIBATALKAN">Dibatalkan</option></select></label>
+        <label>Jam mulai *<input name="jamMulai" type="time" required></label>
+        <label>Jam selesai *<input name="jamSelesai" type="time" required></label>
+        <label>Blok/lokasi<input name="blok" maxlength="100" placeholder="Contoh: Blok A1"></label>
+        <label>ID pohon (opsional)<input name="pohonId" type="number" min="1" step="1"></label>
+        <label>Petugas *<input name="petugas" required maxlength="100" placeholder="Nama petugas"></label>
+        <label class="tree-form-wide">Catatan<textarea name="catatan" rows="3" maxlength="1000" placeholder="Instruksi atau keterangan"></textarea></label>
+      </div>
+      <p class="form-feedback" data-task-form-message aria-live="polite"></p>
+      <div class="dialog-actions"><span></span><button type="button" class="button button-outline" data-task-close>Batal</button><button type="submit" class="button button-primary">Simpan tugas</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

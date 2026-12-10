@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d2b">
+  <title>Perkebunan | Bumi Surya Farm</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/petugas.js" defer></script>
+</head>
+<body data-page="perkebunan">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"><a class="brand" href="publik.html"><img src="img/logo.png" alt="Bumi Surya Farm"><span>OPERASIONAL</span></a><p class="nav-caption">MENU UTAMA</p><nav class="main-nav" aria-label="Navigasi utama"><a href="keuangan.html" data-nav="keuangan"><span class="nav-icon">▦</span>Keuangan</a><a href="perkebunan.html" data-nav="perkebunan"><span class="nav-icon">♧</span>Perkebunan</a><a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a><a href="petugas.html" data-nav="petugas"><span class="nav-icon">⌖</span>Petugas</a><a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a></nav><div class="sidebar-bottom"><a class="nav-link" href="login.html"><span class="nav-icon">↪</span>Keluar / Login</a><p>Prototipe HTML statis<br>Data ditampilkan sebagai contoh.</p></div></aside>
+    <main class="main-area"><header class="topbar"><button class="menu-toggle" data-menu-toggle aria-label="Buka menu">☰</button><div class="breadcrumb">Bumi Surya Farm <span>/</span> Perkebunan</div><div class="topbar-user"><span class="avatar avatar-leaf">BS</span><span><b>Admin Kebun</b><small>Perkebunan</small></span></div></header>
+      <div class="page-content">
+        <div class="page-heading"><div><p class="eyebrow">MANAJEMEN LAHAN</p><h1>Dashboard Perkebunan</h1><p class="subheading">Pantau kondisi pohon, blok, dan hasil panen.</p></div><button class="button button-primary" data-action="scan">▦ <span>Simulasi scan QR</span></button></div>
+        <div class="notice"><span>ⓘ</span><p><b>Ringkasan pohon masih contoh.</b> Jadwal dan status tugas yang dibuat di bawah tersimpan ke arsip harian.</p></div>
+        <section class="stat-grid stat-grid-four"><article class="stat-card"><div class="stat-top"><span>Total pohon</span><span class="stat-icon green">♧</span></div><strong>1.248</strong><small class="muted">di 8 blok kebun</small></article><article class="stat-card"><div class="stat-top"><span>Kondisi sehat</span><span class="stat-icon green">✓</span></div><strong>1.106</strong><small class="trend positive">88,6% <i>dari total pohon</i></small></article><article class="stat-card"><div class="stat-top"><span>Perlu perhatian</span><span class="stat-icon gold">!</span></div><strong>96</strong><small class="muted">perlu pemeriksaan rutin</small></article><article class="stat-card"><div class="stat-top"><span>Perlu tindakan</span><span class="stat-icon coral">⌕</span></div><strong>46</strong><small class="muted">pohon dalam pemantauan</small></article></section>
+        <section class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Hasil panen</h2><p>Produksi bulanan · kilogram</p></div><select aria-label="Pilih tahun"><option>2026</option><option>2025</option></select></div><div class="chart-legend"><span><i class="legend-dot income"></i>Hasil panen</span></div><div class="bar-chart harvest-chart"><div class="chart-row"><span>Jan</span><div class="single-bar" style="height:44%"></div></div><div class="chart-row"><span>Feb</span><div class="single-bar" style="height:58%"></div></div><div class="chart-row"><span>Mar</span><div class="single-bar" style="height:52%"></div></div><div class="chart-row"><span>Apr</span><div class="single-bar" style="height:74%"></div></div><div class="chart-row"><span>Mei</span><div class="single-bar" style="height:65%"></div></div><div class="chart-row"><span>Jun</span><div class="single-bar" style="height:88%"></div></div></div><div class="chart-summary"><b>8.420 kg</b><span>total panen tahun berjalan</span></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Kondisi pohon</h2><p>Ringkasan pemantauan</p></div><span class="more">•••</span></div><div class="health-summary"><div class="donut"><div><b>89%</b><small>sehat</small></div></div><div class="health-legend"><div><i class="legend-dot income"></i><span>Sehat</span><b>1.106</b></div><div><i class="legend-dot warning"></i><span>Perhatian</span><b>96</b></div><div><i class="legend-dot danger"></i><span>Sakit</span><b>46</b></div></div></div><div class="callout"><b>Jadwal tugas</b><span>Atur jadwal perawatan dan petugas lapangan</span><a href="#jadwal-tugas">Kelola jadwal →</a></div></article>
+        </section>
+        <section class="panel task-schedule" id="jadwal-tugas" data-task-dashboard>
+          <div class="panel-heading"><div><h2>Jadwal &amp; tugas kebun</h2><p>Rencana kegiatan petugas lapangan</p></div><div class="task-schedule-tools"><label>Tanggal<input type="date" data-task-date></label><button class="button button-primary" type="button" data-task-add>＋ Tambah tugas</button></div></div>
+          <p class="task-message" data-task-message role="status" aria-live="polite"></p>
+          <div class="task-list" data-task-list><p class="task-empty">Memuat jadwal tugas...</p></div>
+          <div class="task-list-footer"><span data-task-count>0 jadwal</span><span>Tugas tersimpan di arsip harian.</span></div>
+        </section>
+        <section class="panel table-panel"><div class="panel-heading"><div><h2>Pemantauan pohon</h2><p>Contoh catatan pemeriksaan terakhir</p></div><label class="search-box">⌕ <input type="search" placeholder="Cari pohon atau blok..." data-table-search></label></div><div class="table-wrap"><table><thead><tr><th>ID POHON</th><th>VARIETAS</th><th>BLOK</th><th>PEMERIKSAAN</th><th>STATUS</th></tr></thead><tbody><tr><td><b>BSF-A1-0248</b></td><td>Kelapa Genjah</td><td>Blok A1</td><td>18 Jun 2026</td><td><span class="badge badge-green">Sehat</span></td></tr><tr><td><b>BSF-B2-0117</b></td><td>Kelapa Hibrida</td><td>Blok B2</td><td>18 Jun 2026</td><td><span class="badge badge-amber">Perhatian</span></td></tr><tr><td><b>BSF-C1-0382</b></td><td>Kelapa Dalam</td><td>Blok C1</td><td>17 Jun 2026</td><td><span class="badge badge-green">Sehat</span></td></tr><tr><td><b>BSF-D1-0056</b></td><td>Kelapa Genjah</td><td>Blok D1</td><td>16 Jun 2026</td><td><span class="badge badge-red">Sakit</span></td></tr></tbody></table></div></section>
+        <footer class="page-footer">© 2026 PT Bumi Surya Farm <span>Halaman demo · data tidak terhubung ke database</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="tree-dialog task-dialog" data-task-dialog aria-labelledby="task-dialog-title">
+    <form data-task-form>
+      <div class="dialog-heading"><div><p class="eyebrow">JADWAL LAPANGAN</p><h2 id="task-dialog-title">Tambah tugas</h2></div><button type="button" class="dialog-close" data-task-close aria-label="Tutup">×</button></div>
+      <input type="hidden" name="id">
+      <div class="tree-form-grid">
+        <label class="tree-form-wide">Kegiatan *<input name="kegiatan" required maxlength="150" placeholder="Contoh: Pemupukan rutin"></label>
+        <label>Tanggal *<input name="tanggal" type="date" required></label>
+        <label>Status<select name="status"><option value="MENUNGGU">Menunggu</option><option value="BERJALAN">Berjalan</option><option value="SELESAI">Selesai</option><option value="TERTUNDA">Tertunda</option><option value="DIBATALKAN">Dibatalkan</option></select></label>
+        <label>Jam mulai *<input name="jamMulai" type="time" required></label>
+        <label>Jam selesai *<input name="jamSelesai" type="time" required></label>
+        <label>Blok/lokasi<input name="blok" maxlength="100" placeholder="Contoh: Blok A1"></label>
+        <label>ID pohon (opsional)<input name="pohonId" type="number" min="1" step="1"></label>
+        <label>Petugas *<input name="petugas" required maxlength="100" placeholder="Nama petugas"></label>
+        <label class="tree-form-wide">Catatan<textarea name="catatan" rows="3" maxlength="1000" placeholder="Instruksi atau keterangan"></textarea></label>
+      </div>
+      <p class="form-feedback" data-task-form-message aria-live="polite"></p>
+      <div class="dialog-actions"><span></span><button type="button" class="button button-outline" data-task-close>Batal</button><button type="submit" class="button button-primary">Simpan tugas</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

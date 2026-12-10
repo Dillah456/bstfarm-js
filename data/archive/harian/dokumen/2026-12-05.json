@@ -1,0 +1,8 @@
+[
+  { "id": "PNJ-0002", "arah": "PENJUALAN", "jenis": "PENAGIHAN", "nomor": "INV/2026/12/0002", "tanggal": "2026-12-05",
+    "kontakId": 1, "parentDokumenId": null, "status": "FINAL", "jatuhTempo": "2026-12-25", "lampiranIds": [],
+    "items": [{ "barangId": 1, "deskripsi": "Bibit alpukat", "kuantitas": 40, "harga": 15000, "diskon": 10000 }] },
+  { "id": "PNJ-0003", "arah": "PENJUALAN", "jenis": "PENGIRIMAN", "nomor": "DO/2026/12/0001", "tanggal": "2026-12-05",
+    "kontakId": 1, "parentDokumenId": "PNJ-0001", "status": "FINAL", "lampiranIds": [],
+    "items": [{ "barangId": 1, "deskripsi": "Bibit alpukat", "kuantitas": 100, "harga": 0, "diskon": 0 }] }
+]

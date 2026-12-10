@@ -1,0 +1,5 @@
+[
+  { "id": "PBL-0001", "arah": "PEMBELIAN", "jenis": "FAKTUR", "nomor": "PI/2026/12/0001", "tanggal": "2026-12-02",
+    "kontakId": 2, "parentDokumenId": null, "status": "FINAL", "jatuhTempo": "2026-12-20", "lampiranIds": [],
+    "items": [{ "barangId": 2, "deskripsi": "Pupuk NPK", "kuantitas": 50, "harga": 18000, "diskon": 0 }] }
+]
