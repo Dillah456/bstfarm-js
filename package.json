@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "legacy:dev": "node --watch --env-file=.env src/app.js"
+    "start": "node src/app.js",
+    "legacy:dev": "node --watch --env-file=.env src/legacy-app.js"
   },
   "dependencies": {
     "express": "^5.1.0",

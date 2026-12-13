@@ -1,7 +1,10 @@
 import path from 'node:path';
 
 export const PORT = Number(process.env.PORT ?? 3000);
-export const ARCHIVE_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.ARCHIVE_DIR ?? 'data/archive');
+export const ARCHIVE_DIR = path.resolve(
+  /*turbopackIgnore: true*/ process.env.APP_ROOT_DIR ?? process.cwd(),
+  process.env.ARCHIVE_DIR ?? 'data/archive',
+);
 
 export const DB = {
   host: process.env.DB_HOST ?? 'localhost',

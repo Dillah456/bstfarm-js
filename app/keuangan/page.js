@@ -2,20 +2,21 @@
 
 import { useState } from 'react';
 import financeDummy from '../../data/archive/harian/Data_Akun.json';
+import { appPath } from '@/src/lib/app-path.js';
 
 const { previewNotice, summaryCards, cashFlow, balance, transactions } = financeDummy;
 
 const navigation = [
-  { href: '/keuangan', icon: '▦', label: 'Keuangan', active: true },
-  { href: '/perkebunan', icon: '♧', label: 'Perkebunan' },
-  { href: '/publik.html', icon: '⌂', label: 'Halaman Publik' },
-  { href: '/petugas.html', icon: '⌖', label: 'Petugas' },
-  { href: '/admin.html', icon: '◇', label: 'Admin' },
+  { href: appPath('/keuangan'), icon: '▦', label: 'Keuangan', active: true },
+  { href: appPath('/perkebunan'), icon: '♧', label: 'Perkebunan' },
+  { href: appPath('/publik.html'), icon: '⌂', label: 'Halaman Publik' },
+  { href: appPath('/petugas.html'), icon: '⌖', label: 'Petugas' },
+  { href: appPath('/admin.html'), icon: '◇', label: 'Admin' },
 ];
 
 const reports = [
   {
-    href: '/laba-rugi/kuartal',
+    href: appPath('/laba-rugi/kuartal'),
     icon: '▦',
     category: 'LAPORAN',
     title: 'Dashboard Kuartal',
@@ -23,7 +24,7 @@ const reports = [
     action: 'Buka laporan',
   },
   {
-    href: '/laba-rugi/semester?semester=1',
+    href: appPath('/laba-rugi/semester?semester=1'),
     icon: 'Ⅰ',
     category: 'LAPORAN',
     title: 'Semester 1',
@@ -31,7 +32,7 @@ const reports = [
     action: 'Buka laporan',
   },
   {
-    href: '/laba-rugi/semester?semester=2',
+    href: appPath('/laba-rugi/semester?semester=2'),
     icon: 'Ⅱ',
     category: 'LAPORAN',
     title: 'Semester 2',
@@ -39,7 +40,7 @@ const reports = [
     action: 'Buka laporan',
   },
   {
-    href: '/laba-rugi',
+    href: appPath('/laba-rugi'),
     icon: '↗',
     category: 'LAPORAN',
     title: 'Laba Rugi',
@@ -47,7 +48,7 @@ const reports = [
     action: 'Buka laporan',
   },
   {
-    href: '/aset',
+    href: appPath('/aset'),
     icon: '◇',
     category: 'MODUL',
     title: 'Manajemen Aset',
@@ -55,7 +56,7 @@ const reports = [
     action: 'Buka modul',
   },
   {
-    href: '/tagihan',
+    href: appPath('/tagihan'),
     icon: '◷',
     category: 'MODUL',
     title: 'Tagihan',
@@ -63,7 +64,7 @@ const reports = [
     action: 'Buka modul',
   },
   {
-    href: '/pengadaan',
+    href: appPath('/pengadaan'),
     icon: '↓',
     category: 'LAPORAN',
     title: 'Pengadaan',
@@ -71,7 +72,7 @@ const reports = [
     action: 'Buka laporan',
   },
   {
-    href: '/penjualan',
+    href: appPath('/penjualan'),
     icon: '↑',
     category: 'LAPORAN',
     title: 'Penjualan',
@@ -118,8 +119,8 @@ export default function Keuangan() {
   return (
     <div className="app-shell">
       <aside className={`sidebar${menuOpen ? ' open' : ''}`} id="site-sidebar">
-        <a className="brand" href="/publik.html">
-          <img src="/img/logo.png" alt="Bumi Surya Farm" />
+        <a className="brand" href={appPath('/publik.html')}>
+          <img src={appPath('/img/logo.png')} alt="Bumi Surya Farm" />
           <span>OPERASIONAL</span>
         </a>
         <p className="nav-caption">MENU UTAMA</p>
@@ -138,7 +139,7 @@ export default function Keuangan() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <a className="nav-link" href="/login.html">
+          <a className="nav-link" href={appPath('/login.html')}>
             <span className="nav-icon">↪</span>Keluar / Login
           </a>
           <p>Pratinjau dashboard<br />Beberapa angka merupakan data contoh.</p>

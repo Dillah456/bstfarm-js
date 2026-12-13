@@ -1,8 +1,9 @@
 // ═══ PROGRAM 6 · DETAIL PENJUALAN — SEGMEN VIEW ═══
 import { layout, tabel, kartu, raw } from '../../views/layout.js';
 import { esc, rupiah } from '../../lib/util.js';
+import { appPath } from '../../lib/app-path.js';
 
-const tautan = (d) => raw(`<a href="/penjualan/detail/${encodeURIComponent(d.id)}">${esc(d.nomor ?? d.id)}</a>`);
+const tautan = (d) => raw(`<a href="${appPath(`/penjualan/detail/${encodeURIComponent(d.id)}`)}">${esc(d.nomor ?? d.id)}</a>`);
 const kolomDok = [
   { h: 'Nomor', v: tautan }, { h: 'Jenis', v: (d) => d.jenis }, { h: 'Tanggal', v: (d) => d.tanggal },
   { h: 'Status', v: (d) => d.status }, { h: 'Total', kanan: true, v: (d) => rupiah(d.total) },
@@ -32,5 +33,5 @@ ${rantai.siklus ? '<p class="kosong">Peringatan: terdeteksi siklus pada parentDo
 <h2>Lampiran</h2>
 ${tabel([{ h: 'Berkas', v: (l) => l.fileName }, { h: 'Path', v: (l) => l.path }, { h: 'Ukuran (byte)', kanan: true, v: (l) => l.fileSize },
     { h: 'Waktu', v: (l) => l.timestamp }], lampiran, 'Tidak ada lampiran.')}
-<p><a href="/penjualan">Kembali ke Laporan Penjualan</a></p>`);
+<p><a href="${appPath('/penjualan')}">Kembali ke Laporan Penjualan</a></p>`);
 }

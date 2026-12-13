@@ -1,6 +1,7 @@
 // ═══ PROGRAM 1 · LABA RUGI — SEGMEN VIEW ═══
 import { layout, tabel, opsi } from '../../views/layout.js';
 import { esc, rupiah } from '../../lib/util.js';
+import { appPath } from '../../lib/app-path.js';
 
 const kolomBeban = [
   { h: 'Kode', v: (b) => b.kode }, { h: 'Akun beban', v: (b) => b.nama },
@@ -8,7 +9,7 @@ const kolomBeban = [
 ];
 
 export function halamanLabaRugi(h) {
-  const form = `<form class="baris" method="get" action="/laba-rugi">
+  const form = `<form class="baris" method="get" action="${appPath('/laba-rugi')}">
 <label>Tingkat<select name="tingkat">${opsi(['harian', 'bulanan', 'tahunan'], h.tingkat)}</select></label>
 <label>Nilai (YYYY-MM-DD / YYYY-MM / YYYY)<input name="nilai" value="${esc(h.kunci)}"></label>
 <button>Hitung</button></form>`;
@@ -31,7 +32,7 @@ function tabelKuartal(kuartal) {
 }
 
 export function halamanDashboard({ tahun, kuartal, total }) {
-  const form = `<form class="baris" method="get" action="/laba-rugi/kuartal">
+  const form = `<form class="baris" method="get" action="${appPath('/laba-rugi/kuartal')}">
 <label>Tahun<input name="tahun" value="${esc(tahun)}" size="6"></label><button>Tampilkan</button></form>`;
   return layout(`Dashboard Kuartal ${tahun}`, `${form}${tabelKuartal([...kuartal, { kuartal: 'TOTAL', ...total }])}
 <p class="kosong">Bulan yang sudah lewat dibaca dari Archive; tambahkan ?paksa=1 untuk menghitung ulang.</p>`);

@@ -1,6 +1,6 @@
 # Bumi Surya Farm — Next.js Web Application
 
-Next.js App Router memakai aset UI dari `asset/` dan model bisnis yang sudah ada
+Next.js App Router memakai aset UI dari `public/` dan model bisnis yang sudah ada
 di `src/`. Aksi laporan menggunakan Route Handlers Next.js.
 
 ## Menjalankan
@@ -8,7 +8,7 @@ di `src/`. Aksi laporan menggunakan Route Handlers Next.js.
 1. Gunakan Node.js 20.19 atau lebih baru dan jalankan `npm install`.
 2. Salin `.env.example` menjadi `.env`, lalu sesuaikan koneksi database.
 3. Baca catatan kompatibilitas skema di bawah sebelum menjalankan modul yang memakai database.
-4. Jalankan `npm run dev`, lalu buka `http://localhost:3000`.
+4. Jalankan `npm run dev`, lalu buka `http://localhost:3000/officials`.
 5. Untuk produksi: `npm run build`, kemudian `npm start`.
 
 Default database: `bstfarmm_ptbst_prod`, host `localhost:3306`, user `root`,
@@ -18,24 +18,46 @@ paparkan aplikasi ke jaringan publik sebelum keamanan ditambahkan.
 
 ## URI
 
+Semua URI aplikasi dipasang di bawah prefix `/officials` (contoh:
+`https://bstfarm.my.id/officials`). Prefix ini ditentukan saat build melalui
+`basePath` Next.js; setelah mengubahnya, jalankan build ulang.
+
 | URI | Kegunaan |
 |---|---|
-| `/` | Dashboard administrator dari aset |
-| `/keuangan`, `/perkebunan` | Dashboard desain aset dengan tautan fitur |
-| `/publik`, `/petugas`, `/admin`, `/login` | Tampilan pratinjau |
-| `/laba-rugi?tingkat=bulanan&nilai=YYYY-MM` | Laporan laba rugi |
-| `/laba-rugi/kuartal?tahun=YYYY` | Ringkasan kuartal |
-| `/laba-rugi/semester?semester=1&tahun=YYYY` | Semester 1, Januari–Juni |
-| `/laba-rugi/semester?semester=2&tahun=YYYY` | Semester 2, Juli–Desember |
-| `/aset`, `/tagihan`, `/pengadaan`, `/penjualan` | Modul akuntansi |
-| `/penjualan/detail/:id`, `/tagihan/:id` | Detail dokumen dan tagihan |
-| `/api/perkebunan/pohon` | Ringkasan/daftar pohon (GET) dan tambah pohon (POST) |
-| `/api/perkebunan/pohon/:id` | Ubah data pohon (PATCH) |
-| `/api/petugas/tugas` | Jadwal tugas harian (GET) dan tambah tugas (POST) |
-| `/api/petugas/tugas/:id` | Ubah jadwal atau status tugas (PATCH) |
+| `/officials/` | Dashboard administrator |
+| `/officials/keuangan`, `/officials/perkebunan` | Dashboard dan operasional |
+| `/officials/publik`, `/officials/petugas`, `/officials/admin`, `/officials/login` | Tampilan pratinjau |
+| `/officials/laba-rugi?tingkat=bulanan&nilai=YYYY-MM` | Laporan laba rugi |
+| `/officials/laba-rugi/kuartal?tahun=YYYY` | Ringkasan kuartal |
+| `/officials/laba-rugi/semester?semester=1&tahun=YYYY` | Semester 1, Januari–Juni |
+| `/officials/laba-rugi/semester?semester=2&tahun=YYYY` | Semester 2, Juli–Desember |
+| `/officials/aset`, `/officials/tagihan`, `/officials/pengadaan`, `/officials/penjualan` | Modul akuntansi |
+| `/officials/penjualan/detail/:id`, `/officials/tagihan/:id` | Detail dokumen dan tagihan |
+| `/officials/api/perkebunan/pohon` | Ringkasan/daftar pohon (GET) dan tambah pohon (POST) |
+| `/officials/api/perkebunan/pohon/:id` | Ubah data pohon (PATCH) |
+| `/officials/api/petugas/tugas` | Jadwal tugas harian (GET) dan tambah tugas (POST) |
+| `/officials/api/petugas/tugas/:id` | Ubah jadwal atau status tugas (PATCH) |
 
 Tambahkan `?format=json` pada GET untuk respons JSON. Aksi POST aset/tagihan
 menerima formulir HTML dan JSON.
+
+## Deployment cPanel
+
+- Application root harus menunjuk ke folder proyek yang berisi `package.json`
+  (target yang direncanakan: `repositories/bstfarm-js`).
+- Atur Application URL ke path `officials`, Application mode ke **Production**,
+  dan startup file ke `src/app.js`.
+- Jalankan `npm install`, lalu `npm run build` dari application root sebelum
+  me-restart aplikasi. Build Next.js menyematkan `/officials` ke output.
+- Atur `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`,
+  `MOC_RUN_TIME`, dan `MOC_ELAPSED_DAYS` sebagai environment variables pada
+  aplikasi cPanel. Pastikan database dan skema yang dipilih sesuai dengan
+  catatan kompatibilitas di bawah.
+- `src/app.js` mencari root proyek dari lokasinya sendiri dan memakai port
+  `PORT` yang disediakan cPanel. Arsip relatif default berada di
+  `data/archive`; pastikan direktori tersebut tersedia dan dapat ditulis.
+- Untuk pengembangan lokal, gunakan `npm run dev`. Server Express lama tetap
+  terpisah melalui `npm run legacy:dev`.
 
 ## Skema dan data SQL
 

@@ -1,4 +1,5 @@
 import { ErrorInput, esc } from '@/src/lib/util.js';
+import { appPath } from '@/src/lib/app-path.js';
 import { layout } from '@/src/views/layout.js';
 
 function wantsJson(request) {
@@ -43,7 +44,7 @@ export async function tanganiAksi(request, aksi, tujuan) {
   try {
     const hasil = await aksi(await bacaInput(request));
     if (wantsJson(request)) return Response.json(hasil, { status: 201 });
-    return Response.redirect(new URL(tujuan, request.url), 303);
+    return Response.redirect(new URL(appPath(tujuan), request.url), 303);
   } catch (error) {
     const status = error.status ?? 500;
     if (status >= 500) console.error(error);

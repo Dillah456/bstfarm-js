@@ -5,7 +5,7 @@ function initTaskDashboard() {
   if (!root || root.dataset.initialized === "true") return;
   root.dataset.initialized = "true";
 
-  const endpoint = "/api/petugas/tugas";
+  const endpoint = "/officials/api/petugas/tugas";
   const dateInput = root.querySelector("[data-task-date]");
   const list = root.querySelector("[data-task-list]");
   const count = root.querySelector("[data-task-count]");

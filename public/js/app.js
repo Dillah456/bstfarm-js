@@ -4,7 +4,7 @@ function initFarmDashboard() {
   const root = document.querySelector("[data-farm-dashboard]");
   if (!root) return;
 
-  const endpoint = "/api/perkebunan/pohon";
+  const endpoint = "/officials/api/perkebunan/pohon";
   const tbody = root.querySelector("[data-tree-table]");
   const search = root.querySelector("[data-tree-search]");
   const statusFilter = root.querySelector("[data-tree-status]");

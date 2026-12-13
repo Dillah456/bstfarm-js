@@ -1,12 +1,13 @@
 // ═══ PROGRAM 2 · MANAJEMEN ASET — SEGMEN VIEW ═══
 import { layout, tabel, kartu, opsi, raw } from '../../views/layout.js';
 import { esc, rupiah } from '../../lib/util.js';
+import { appPath } from '../../lib/app-path.js';
 import { KONDISI } from './aset.model.js';
 
 export function halamanAset({ filter, aset, ringkasan }) {
-  const formFilter = `<form class="baris" method="get" action="/aset">
+  const formFilter = `<form class="baris" method="get" action="${appPath('/aset')}">
 <label>Kondisi<select name="kondisi"><option value="">(semua)</option>${opsi(KONDISI, filter)}</select></label><button>Filter</button></form>`;
-  const formTambah = `<h2>Tambah Aset</h2><form class="baris" method="post" action="/aset">
+  const formTambah = `<h2>Tambah Aset</h2><form class="baris" method="post" action="${appPath('/aset')}">
 <label>ID akun COA (golongan Aset)<input name="akunCOAId" type="number" min="1" required></label>
 <label>Nama<input name="nama" required></label>
 <label>Nilai perolehan<input name="nilai_perolehan" type="number" min="0.01" step="0.01" required></label>
@@ -14,9 +15,9 @@ export function halamanAset({ filter, aset, ringkasan }) {
 <label>Kondisi<select name="kondisi">${opsi(KONDISI.filter((k) => k !== 'DILEPAS'), 'BAIK')}</select></label>
 <button>Simpan</button></form>`;
   const aksi = (a) => (a.kondisi === 'DILEPAS' ? '-' : raw(`
-<form class="baris" method="post" action="/aset/${a.id}/kondisi" style="margin:0;display:inline-flex">
+<form class="baris" method="post" action="${appPath(`/aset/${a.id}/kondisi`)}" style="margin:0;display:inline-flex">
 <select name="kondisi">${opsi(KONDISI.filter((k) => k !== 'DILEPAS'), a.kondisi)}</select><button>Ubah</button></form>
-<form method="post" action="/aset/${a.id}/lepas" style="display:inline"><button>Lepas</button></form>`));
+<form method="post" action="${appPath(`/aset/${a.id}/lepas`)}" style="display:inline"><button>Lepas</button></form>`));
   return layout('Manajemen Aset', `${formFilter}
 ${kartu('Aset aktif', ringkasan.jumlahAktif)}${kartu('Nilai perolehan aktif', rupiah(ringkasan.nilaiPerolehanAktif))}
 ${ringkasan.perKondisi.map((k) => kartu(k.kondisi, `${k.jumlah} · ${rupiah(k.nilai)}`)).join('')}

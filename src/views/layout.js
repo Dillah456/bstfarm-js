@@ -1,4 +1,5 @@
 import { esc } from '../lib/util.js';
+import { appPath } from '../lib/app-path.js';
 
 class Raw { constructor(s) { this.s = s; } }
 /** Tandai string HTML yang sudah aman agar tidak di-escape lagi. */
@@ -22,7 +23,7 @@ button{cursor:pointer}.kosong{color:#6b7280}.lencana{background:#e5e7eb;border-r
 
 export const layout = (judul, isi) => `<!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(judul)} - Akuntansi Kebun</title>
-<style>${CSS}</style></head><body><nav>${MENU.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
+<style>${CSS}</style></head><body><nav>${MENU.map(([h, t]) => `<a href="${appPath(h)}">${t}</a>`).join('')}</nav>
 <main><h1>${esc(judul)}</h1>${isi}</main></body></html>`;
 
 /** kolom: [{ h: 'Judul', kanan?: true, v: (baris) => teks | raw(html) }] */
