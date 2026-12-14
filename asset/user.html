@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d2b">
+  <title>Manajemen User | Bumi Surya Farm</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body data-page="user">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="publik.html"><img src="img/logo.png" alt="Bumi Surya Farm"><span>ADMINISTRASI</span></a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a>
+        <a href="keuangan.html" data-nav="keuangan"><span class="nav-icon">▦</span>Keuangan</a>
+        <a href="perkebunan.html" data-nav="perkebunan"><span class="nav-icon">♧</span>Perkebunan</a>
+        <a href="petugas.html" data-nav="petugas"><span class="nav-icon">⌖</span>Petugas</a>
+        <a href="user.html" data-nav="user"><span class="nav-icon">☺</span>User</a>
+        <a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a>
+      </nav>
+      <div class="sidebar-bottom"><a class="nav-link" href="publik.html" data-action="logout"><span class="nav-icon">↪</span>Keluar</a><p>Prototipe HTML statis<br>Data ditampilkan sebagai contoh.</p></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-toggle" data-menu-toggle aria-label="Buka menu">☰</button><div class="breadcrumb">Bumi Surya Farm <span>/</span> Admin <span>/</span> Manajemen User</div><div class="topbar-user"><span class="avatar avatar-dark">SA</span><span><b>Super Admin</b><small>Akses administrator</small></span></div></header>
+      <div class="page-content">
+        <div class="page-heading"><div><p class="eyebrow">PROGRAM · AKSES</p><h1>Manajemen User</h1><p class="subheading">Kelola akun, peran, dan status akses pengguna portal.</p></div><span class="date-pill">◷ &nbsp; Senin, 14 Desember 2026</span></div>
+
+        <nav class="akun-tabs" aria-label="Manajemen data">
+          <a href="admin.html">Admin</a>
+          <a href="manajemen_Produ.html">Produk</a>
+          <a href="manajemen_konten.html">Konten</a>
+          <a class="active" href="user.html">User</a>
+        </nav>
+
+        <div class="notice"><span>ⓘ</span><p><b>Halaman ini terhubung ke API Node.</b> Bila dibuka lewat <code>npm run dev</code>, daftar user dimuat dari tabel <code>users</code> di MySQL melalui <code>GET /api/users</code> dan form menyimpan lewat <code>POST</code> atau <code>PUT</code>. Password di-hash dengan scrypt dan tidak pernah dikirim balik oleh server.</p></div>
+
+        <section class="admin-overview">
+          <div><small>TOTAL USER</small><strong data-user-stat="total">—</strong><span>akun terdaftar</span></div>
+          <div><small>USER AKTIF</small><strong data-user-stat="aktif">—</strong><span>dapat mengakses portal</span></div>
+          <div><small>ADMIN / SUPERADMIN</small><strong data-user-stat="admin">—</strong><span>pengelola sistem</span></div>
+        </section>
+
+        <div class="akun-grid two">
+          <section class="panel">
+            <div class="panel-heading"><div><h2 data-user-form-title>Tambah user</h2><p>Isi data akun lalu simpan ke API</p></div></div>
+            <form class="akun-fields" data-user-form method="post" action="user.html" autocomplete="off">
+              <input type="hidden" name="id" data-user-id>
+              <div class="sepasang">
+                <label>Nama
+                  <input name="nama" data-user-key="nama" placeholder="Nama lengkap" required maxlength="100">
+                </label>
+                <label>Username
+                  <input name="username" data-user-key="username" placeholder="huruf kecil, angka, . _ -" required maxlength="50" pattern="[a-z0-9][a-z0-9._-]*">
+                </label>
+              </div>
+              <label>Email
+                <input name="email" data-user-key="email" type="email" placeholder="nama@bumisuryafarm.id" maxlength="100">
+              </label>
+              <div class="sepasang">
+                <label>Role
+                  <select name="role" data-user-key="role">
+                    <option value="petugas" selected>Petugas</option>
+                    <option value="admin">Admin</option>
+                    <option value="superadmin">Superadmin</option>
+                  </select>
+                </label>
+                <label>Status
+                  <select name="status" data-user-key="status">
+                    <option value="aktif" selected>Aktif</option>
+                    <option value="nonaktif">Nonaktif</option>
+                  </select>
+                </label>
+              </div>
+              <label><span data-user-password-label>Password</span>
+                <input name="password" data-user-key="password" type="password" placeholder="Minimal 8 karakter" minlength="8" maxlength="200" required autocomplete="new-password">
+              </label>
+              <div class="akun-buttons">
+                <button class="button button-primary" type="submit" data-user-submit>Tambah user</button>
+                <button class="button button-outline" type="button" data-user-cancel hidden>Batal ubah</button>
+                <button class="button button-outline" type="button" data-user-copy>Salin JSON</button>
+                <button class="button button-outline" type="reset" data-user-reset>Reset</button>
+              </div>
+              <p class="form-feedback" data-user-message role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Payload JSON</h2><p>Pratinjau langsung dari isian form</p></div></div>
+            <p class="akun-endpoint"><span data-user-method>POST</span><code data-user-endpoint>/api/users</code></p>
+            <pre class="akun-json" id="preview-user" data-user-preview aria-label="Pratinjau payload JSON user"></pre>
+            <p class="akun-hint">Kunci payload: <code>nama</code>, <code>username</code>, <code>email</code>, <code>role</code>, <code>status</code>, <code>password</code>. Password hanya ditampilkan tersamar pada pratinjau. Saat mengubah user, kosongkan password bila tidak ingin menggantinya.</p>
+          </section>
+        </div>
+
+        <section class="panel table-panel">
+          <div class="panel-heading"><div><h2>Daftar user</h2><p>Dimuat dari <code>/api/users</code> · password tidak pernah ditampilkan</p></div><div class="akun-actions"><button type="button" data-user-refresh>Muat ulang</button><label class="search-box">⌕ <input type="search" placeholder="Cari user..." data-table-search></label></div></div>
+          <p class="akun-empty" data-user-empty>Memuat data user…</p>
+          <div class="table-wrap" data-user-table hidden>
+            <table>
+              <thead><tr><th>ID</th><th>NAMA</th><th>USERNAME</th><th>EMAIL</th><th>ROLE</th><th>STATUS</th><th>AKSI</th></tr></thead>
+              <tbody data-user-rows></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel table-panel" style="margin-top:16px">
+          <div class="panel-heading"><div><h2>Kontrak API</h2><p>Rute manajemen user yang disediakan server Node</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>METODE</th><th>ENDPOINT</th><th>KEGUNAAN</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-blue">GET</span></td><td><b>/api/users</b></td><td>Membaca seluruh user tanpa password</td></tr>
+              <tr><td><span class="badge badge-blue">GET</span></td><td><b>/api/users/:id</b></td><td>Membaca satu user menurut ID</td></tr>
+              <tr><td><span class="badge badge-green">POST</span></td><td><b>/api/users</b></td><td>Membuat user baru, password wajib minimal 8 karakter</td></tr>
+              <tr><td><span class="badge badge-amber">PUT</span></td><td><b>/api/users/:id</b></td><td>Mengubah sebagian kolom; password opsional</td></tr>
+              <tr><td><span class="badge badge-red">DELETE</span></td><td><b>/api/users/:id</b></td><td>Menghapus user, kecuali superadmin aktif terakhir</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="akun-note"><span>◇</span><div><b>Penyimpanan MySQL</b><p>Akun disimpan ke tabel <code>users</code> di MySQL/MariaDB: <code>nama</code>, <code>username</code>, <code>email</code>, <code>role</code>, <code>status</code>, dan hash password scrypt. Tidak ada salinan JSON; API hanya menjadi jalur baca/tulis browser ke database. API tidak pernah mengembalikan hash password. Kredensial database diatur lewat <code>.env</code>; akun awal dapat dimuat dengan <code>npm run seed:users</code>.</p></div></section>
+
+        <footer class="page-footer">© 2026 PT Bumi Surya Farm <span>Pratinjau admin · Manajemen User</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

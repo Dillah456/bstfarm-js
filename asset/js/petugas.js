@@ -5,7 +5,7 @@ function initTaskDashboard() {
   if (!root || root.dataset.initialized === "true") return;
   root.dataset.initialized = "true";
 
-  const endpoint = "/api/petugas/tugas";
+  const endpoint = "api/petugas/tugas";
   const dateInput = root.querySelector("[data-task-date]");
   const list = root.querySelector("[data-task-list]");
   const count = root.querySelector("[data-task-count]");
@@ -29,7 +29,10 @@ function initTaskDashboard() {
   }[status] || status);
 
   async function request(url, options = {}) {
-    const response = await fetch(url, options);
+    const response = await fetch(url, {
+      ...options,
+      headers: { Accept: "application/json", ...options.headers },
+    });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Permintaan tidak berhasil.");
     return result;
@@ -173,8 +176,75 @@ function initTaskDashboard() {
   load();
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initTaskDashboard, { once: true });
-} else {
+function initFieldTasks() {
+  const root = document.querySelector("[data-field-tasks]");
+  if (!root) return;
+  const list = root.querySelector("[data-field-task-list]");
+  const count = root.querySelector("[data-field-task-count]");
+  const note = root.querySelector("[data-field-task-note]");
+  const blok = document.querySelector("[data-field-blok]");
+  const lokasi = document.querySelector("[data-field-lokasi-note]");
+  const tanggal = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Jakarta" });
+  const label = {
+    MENUNGGU: "Menunggu",
+    BERJALAN: "Berjalan",
+    SELESAI: "Selesai",
+    TERTUNDA: "Tertunda",
+    DIBATALKAN: "Dibatalkan",
+  };
+
+  fetch(`api/petugas/tugas?tanggal=${tanggal}`, { headers: { Accept: "application/json" } })
+    .then(async (response) => {
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Jadwal tidak dapat dimuat.");
+      return result.tugas || [];
+    })
+    .then((tugas) => {
+      list.replaceChildren();
+      count.textContent = `${tugas.length} kegiatan`;
+      if (note) note.textContent = tugas.length ? "Rencana dari database" : "Belum ada tugas pada tanggal ini";
+      const lokasiTugas = tugas.find((item) => item.blok)?.blok;
+      if (blok) blok.textContent = lokasiTugas || "Belum ada blok terjadwal";
+      if (lokasi) lokasi.textContent = lokasiTugas ? `Jadwal ${tanggal}` : "Tambahkan tugas dari halaman perkebunan";
+      if (!tugas.length) {
+        const empty = document.createElement("p");
+        empty.className = "task-empty";
+        empty.textContent = "Belum ada tugas hari ini.";
+        list.append(empty);
+        return;
+      }
+      for (const task of tugas) {
+        const item = document.createElement("article");
+        item.className = "task-item";
+        const mark = document.createElement("span");
+        mark.className = task.status === "SELESAI" ? "task-check" : "task-check task-pending";
+        mark.textContent = task.status === "SELESAI" ? "✓" : "·";
+        const details = document.createElement("div");
+        const title = document.createElement("b");
+        title.textContent = task.kegiatan;
+        const timing = document.createElement("small");
+        timing.textContent = `${task.jamMulai}–${task.jamSelesai}${task.blok ? ` · ${task.blok}` : ""}`;
+        details.append(title, timing);
+        const badge = document.createElement("span");
+        badge.className = "badge badge-gray";
+        badge.textContent = label[task.status] || task.status;
+        item.append(mark, details, badge);
+        list.append(item);
+      }
+    })
+    .catch((error) => {
+      if (note) note.textContent = error.message;
+      if (count) count.textContent = "0 kegiatan";
+    });
+}
+
+function initPetugas() {
   initTaskDashboard();
+  initFieldTasks();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPetugas, { once: true });
+} else {
+  initPetugas();
 }

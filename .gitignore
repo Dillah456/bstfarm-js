@@ -1,5 +1,16 @@
-node_modules
+# Dependensi
+node_modules/
+
+# Konfigurasi lokal
 .env
-.next
-out
-data/archive/*/hasil/*.json
+.env.local
+
+# Berkas sementara dan log
+*.log
+data/manajemen/*.tmp
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

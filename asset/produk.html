@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katalog produk PT Bumi Surya Farm.">
+  <title>Produk | Bumi Surya Farm</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="publik-css/style.css">
+  <link rel="stylesheet" href="publik-css/profil.css">
+  <script src="publik-js/main.js" defer></script>
+  <script src="publik-js/Gallery.js" defer></script>
+</head>
+<body class="public-page">
+  <header class="public-header">
+    <a class="brand brand-light" href="publik.html" aria-label="Bumi Surya Farm, beranda">
+      <img src="img/logo.png" alt="Logo Bumi Surya Farm">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Buka navigasi">☰</button>
+    <nav class="public-nav" aria-label="Navigasi utama">
+      <a href="publik.html">Beranda</a><a href="perusahaan.html">Perusahaan</a><a href="publik.html#operasional">Operasional</a>
+      <a href="produk.html" aria-current="page">Produk</a><a href="publik.html#kontak">Kontak</a><a href="publik.html#karir">Karir</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-light">PRODUK</span>
+        <h1>Hasil kebun Bumi Surya Farm</h1>
+      </div>
+    </section>
+
+    <section class="section section-white" id="katalog">
+      <div class="container">
+        <div class="market-toolbar" role="search">
+          <input class="market-search" type="search" placeholder="Cari produk" aria-label="Cari produk" data-product-search>
+          <select class="market-select" aria-label="Filter platform" data-product-platform hidden><option value="">Semua platform</option></select>
+          <label class="market-check"><input type="checkbox" data-product-available> Hanya yang tersedia</label>
+        </div>
+        <p class="market-count" data-product-count aria-live="polite"></p>
+        <div class="market-grid" data-gallery data-src="api/produk"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer" id="kontak">
+    <div class="container footer-grid">
+      <div><a class="brand brand-light" href="publik.html"><img src="img/logo.png" alt="Logo Bumi Surya Farm"></a><p>Perkebunan terpadu, tumbuh berkelanjutan.</p></div>
+      <div><span class="footer-label">JELAJAHI</span><a href="perusahaan.html">Perusahaan</a><a href="publik.html#operasional">Operasional</a><a href="produk.html">Produk</a></div>
+      <div><span class="footer-label">HUBUNGI</span><a href="mailto:info@bumisuryafarm.co.id">info@bumisuryafarm.co.id</a><span>Indonesia</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 PT Bumi Surya Farm</span></div>
+  </footer>
+</body>
+</html>

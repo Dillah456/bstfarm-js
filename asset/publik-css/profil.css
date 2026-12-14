@@ -1,0 +1,91 @@
+/* Tambahan company profile: video, halaman Perusahaan, kolase, dialog */
+.public-nav > a[aria-current="page"] { opacity: 1; }
+
+/* Video YouTube */
+.video-frame { position: relative; aspect-ratio: 16 / 9; margin-top: 28px; overflow: hidden; background: #123a29; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-frame.is-empty { display: grid; place-items: center; color: #c0d0c0; font-size: 12px; }
+
+/* Hero halaman dalam */
+.page-hero { padding: 150px 0 64px; color: #fff; background: linear-gradient(112deg, #10271e 0%, #1c4631 55%, #42633d 100%); }
+.page-hero h1 { margin: 14px 0 0; font: 800 clamp(32px, 5vw, 52px)/1.1 var(--font-display); letter-spacing: -.045em; }
+
+/* Visi & misi */
+.vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.vm-card { min-height: 160px; padding: 24px; border: 1px solid var(--line); background: var(--soft); }
+.vm-card h3 { margin: 0 0 10px; color: var(--green-800); font: 750 18px var(--font-display); letter-spacing: -.02em; }
+
+/* Kolase 6 petak, tata letak asimetris (posisi dalam % dari bidang 277 x 201) */
+.collage-wrap { width: min(100%, 760px); margin-inline: auto; }
+.collage { position: relative; aspect-ratio: 277 / 201; margin: 0; padding: 0; list-style: none; }
+.collage li { position: absolute; }
+.collage li:nth-child(1) { left: 8.66%; top: 10.95%; width: 22.38%; height: 20.9%; }
+.collage li:nth-child(2) { left: 33.21%; top: 0; width: 26.35%; height: 56.72%; }
+.collage li:nth-child(3) { left: 61.01%; top: 21.39%; width: 38.99%; height: 49.25%; }
+.collage li:nth-child(4) { left: 0; top: 34.33%; width: 31.05%; height: 50.75%; }
+.collage li:nth-child(5) { left: 33.21%; top: 59.2%; width: 26.35%; height: 40.8%; }
+.collage li:nth-child(6) { left: 61.01%; top: 73.13%; width: 26.71%; height: 19.9%; }
+.collage-tile { position: relative; width: 100%; height: 100%; display: block; overflow: hidden; padding: 0; border: 0; background: var(--green-100); }
+.collage-tile.is-empty { background: #e7f2e9; }
+.collage li:nth-child(2n) .is-empty { background: #dcebdf; }
+button.collage-tile { cursor: pointer; }
+button.collage-tile.no-thumb { background: linear-gradient(135deg, var(--green-800), var(--green-600)); }
+.collage-tile img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
+button.collage-tile:hover img, button.collage-tile:focus-visible img { transform: scale(1.12); }
+.tile-label { position: absolute; inset: auto 0 0; padding: 18px 8px 7px; color: #fff; background: linear-gradient(0deg, #10271ecc, transparent); font-size: 10px; font-weight: 600; line-height: 1.3; text-align: left; opacity: 0; transition: opacity .2s; }
+button.collage-tile:hover .tile-label, button.collage-tile:focus-visible .tile-label, .no-thumb .tile-label { opacity: 1; }
+button.collage-tile:focus-visible { z-index: 1; outline-offset: -3px; }
+.collage-message, .market-empty { padding: 28px; border: 1px dashed var(--line); color: var(--muted); text-align: center; }
+
+/* Dialog */
+.collage-dialog { width: min(920px, 94vw); max-height: 92vh; padding: 0; border: 0; color: #fff; background: #10271e; overflow: visible; }
+.collage-dialog::backdrop { background: #08140ed9; }
+.dialog-stage { display: grid; place-items: center; max-height: 72vh; background: #0b1c14; }
+.dialog-stage img { max-width: 100%; max-height: 72vh; display: block; object-fit: contain; }
+.dialog-stage.is-video { position: relative; aspect-ratio: 16 / 9; }
+.dialog-stage.is-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.dialog-caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
+.dialog-caption h3 { margin: 0; font: 700 16px var(--font-display); }
+.dialog-caption .text-link { color: #b7d4b8; white-space: nowrap; }
+.dialog-close, .dialog-nav { position: absolute; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; color: #fff; background: #10271eb3; font-size: 24px; line-height: 1; cursor: pointer; }
+.dialog-close { top: 10px; right: 10px; }
+.dialog-nav { top: calc(50% - 40px); }
+.dialog-prev { left: 10px; }
+.dialog-next { right: 10px; }
+.dialog-nav[hidden] { display: none; }
+.collage-dialog[open] { animation: dialog-in .2s ease-out; }
+@keyframes dialog-in { from { opacity: 0; transform: scale(.97); } }
+
+/* Katalog produk (marketplace) */
+.product-more { margin-top: 28px; text-align: center; }
+.product-card { display: flex; flex-direction: column; }
+.product-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.product-info .status-tag { margin-top: 10px; padding: 4px 10px; font-size: 10px; }
+.product-cta { width: 100%; min-height: 36px; margin-top: auto; }
+.product-info .status-tag + .product-cta { margin-top: 16px; }
+.product-cta.is-disabled { color: var(--muted); background: var(--soft); cursor: default; pointer-events: none; }
+.product-card.is-soldout .product-art { opacity: .55; filter: grayscale(.7); }
+.market-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+.market-search { flex: 1 1 240px; min-height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.market-select { min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.market-check { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.market-count { margin: 0 0 16px; color: var(--muted); font-size: 12px; }
+.market-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.market-grid .product-card { border: 1px solid var(--line); transition: box-shadow .2s, transform .2s; }
+.market-grid .product-card:hover { box-shadow: 0 10px 28px #10271e1a; transform: translateY(-2px); }
+.market-grid .product-art { height: auto; aspect-ratio: 1; }
+.market-grid .product-art > b { font-size: 64px; }
+.market-grid .market-empty { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .market-grid { grid-template-columns: repeat(3, 1fr); } }
+
+@media (max-width: 700px) {
+  .vm-grid { grid-template-columns: 1fr; }
+  .collage { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .collage li:nth-child(n) { position: static; width: auto; height: auto; aspect-ratio: 1; }
+  .market-grid { grid-template-columns: repeat(2, 1fr); }
+  .dialog-caption { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collage-tile img { transition: none; }
+  .collage-dialog[open] { animation: none; }
+}

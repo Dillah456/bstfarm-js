@@ -14,19 +14,28 @@
       <a class="brand" href="publik.html"><img src="img/logo.png" alt="Bumi Surya Farm"><span>OPERASIONAL</span></a>
       <p class="nav-caption">MENU UTAMA</p>
       <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a>
         <a href="keuangan.html" data-nav="keuangan"><span class="nav-icon">▦</span>Keuangan</a>
         <a href="perkebunan.html" data-nav="perkebunan"><span class="nav-icon">♧</span>Perkebunan</a>
-        <a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a>
         <a href="petugas.html" data-nav="petugas"><span class="nav-icon">⌖</span>Petugas</a>
-        <a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a>
+        <a href="user.html" data-nav="user"><span class="nav-icon">☺</span>User</a>
+        <a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a>
       </nav>
-      <div class="sidebar-bottom"><a class="nav-link" href="login.html"><span class="nav-icon">↪</span>Keluar / Login</a><p>Prototipe HTML statis<br>Data ditampilkan sebagai contoh.</p></div>
+      <div class="sidebar-bottom"><a class="nav-link" href="publik.html" data-action="logout"><span class="nav-icon">↪</span>Keluar</a><p>Prototipe HTML statis<br>Data ditampilkan sebagai contoh.</p></div>
     </aside>
     <main class="main-area">
       <header class="topbar"><button class="menu-toggle" data-menu-toggle aria-label="Buka menu">☰</button><div class="breadcrumb">Bumi Surya Farm <span>/</span> Keuangan</div><div class="topbar-user"><span class="avatar">AF</span><span><b>Admin Finance</b><small>Administrator</small></span></div></header>
       <div class="page-content">
         <div class="page-heading"><div><p class="eyebrow">RINGKASAN USAHA</p><h1>Dashboard Keuangan</h1><p class="subheading">Pantau arus kas dan aktivitas keuangan perusahaan.</p></div><button class="button button-outline" data-action="print">↓ <span>Unduh laporan</span></button></div>
-        <div class="notice"><span>ⓘ</span><p><b>Mode pratinjau statis.</b> Angka dan transaksi berikut hanya data contoh, bukan data keuangan aktual.</p></div>
+        <nav class="akun-tabs" aria-label="Fitur akuntansi">
+          <a class="active" href="keuangan.html">Ringkasan</a>
+          <a href="keuangan-laba-rugi.html">Laba Rugi</a>
+          <a href="keuangan-aset.html">Aset</a>
+          <a href="keuangan-tagihan.html">Tagihan</a>
+          <a href="keuangan-pengadaan.html">Pengadaan</a>
+          <a href="keuangan-penjualan.html">Penjualan</a>
+        </nav>
+        <div class="notice"><span>ⓘ</span><p><b>Mode pratinjau statis.</b> Angka ringkasan ini masih data contoh. Halaman fitur akuntansi memakai arsip dokumen Desember 2026.</p></div>
         <section class="stat-grid" aria-label="Ringkasan keuangan">
           <article class="stat-card"><div class="stat-top"><span>Saldo kas</span><span class="stat-icon green">◉</span></div><strong>Rp 248,6 jt</strong><small class="trend positive">↗ 8,2% <i>dibanding bulan lalu</i></small></article>
           <article class="stat-card"><div class="stat-top"><span>Pemasukan bulan ini</span><span class="stat-icon gold">↙</span></div><strong>Rp 186,4 jt</strong><small class="trend positive">↗ 5,4% <i>dibanding bulan lalu</i></small></article>
@@ -48,14 +57,14 @@
         <section class="module-section" aria-label="Fitur laporan">
           <div class="section-heading"><div><h2>Fitur laporan</h2><p>Buka modul yang terhubung ke data akuntansi.</p></div></div>
           <div class="module-grid">
-            <a class="module-card module-finance" href="/laba-rugi/kuartal"><div class="module-card-top"><span class="module-icon">▦</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Dashboard Kuartal</h3><span>Ringkasan laba rugi Q1–Q4.</span><b class="module-link">Buka laporan <i>→</i></b></a>
-            <a class="module-card module-finance" href="/laba-rugi/semester?semester=1"><div class="module-card-top"><span class="module-icon">Ⅰ</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Semester 1</h3><span>Ringkasan Januari sampai Juni.</span><b class="module-link">Buka laporan <i>→</i></b></a>
-            <a class="module-card module-finance" href="/laba-rugi/semester?semester=2"><div class="module-card-top"><span class="module-icon">Ⅱ</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Semester 2</h3><span>Ringkasan Juli sampai Desember.</span><b class="module-link">Buka laporan <i>→</i></b></a>
-            <a class="module-card module-finance" href="/laba-rugi"><div class="module-card-top"><span class="module-icon">↗</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Laba Rugi</h3><span>Hitung harian, bulanan, atau tahunan.</span><b class="module-link">Buka laporan <i>→</i></b></a>
-            <a class="module-card module-finance" href="/aset"><div class="module-card-top"><span class="module-icon">◇</span><span class="module-arrow">↗</span></div><p>MODUL</p><h3>Manajemen Aset</h3><span>Daftar dan kelola aset perusahaan.</span><b class="module-link">Buka modul <i>→</i></b></a>
-            <a class="module-card module-finance" href="/tagihan"><div class="module-card-top"><span class="module-icon">◷</span><span class="module-arrow">↗</span></div><p>MODUL</p><h3>Tagihan</h3><span>Pantau piutang, hutang, dan pelunasan.</span><b class="module-link">Buka modul <i>→</i></b></a>
-            <a class="module-card module-finance" href="/pengadaan"><div class="module-card-top"><span class="module-icon">↓</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Pengadaan</h3><span>Rangkuman pembelian dan supplier.</span><b class="module-link">Buka laporan <i>→</i></b></a>
-            <a class="module-card module-finance" href="/penjualan"><div class="module-card-top"><span class="module-icon">↑</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Penjualan</h3><span>Penjualan dan detail dokumen.</span><b class="module-link">Buka laporan <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-kuartal.html"><div class="module-card-top"><span class="module-icon">▦</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Dashboard Kuartal</h3><span>Ringkasan laba rugi Q1–Q4.</span><b class="module-link">Buka laporan <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-semester-1.html"><div class="module-card-top"><span class="module-icon">Ⅰ</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Semester 1</h3><span>Ringkasan Januari sampai Juni.</span><b class="module-link">Buka laporan <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-semester-2.html"><div class="module-card-top"><span class="module-icon">Ⅱ</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Semester 2</h3><span>Ringkasan Juli sampai Desember.</span><b class="module-link">Buka laporan <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-laba-rugi.html"><div class="module-card-top"><span class="module-icon">↗</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Laba Rugi</h3><span>Hitung harian, bulanan, atau tahunan.</span><b class="module-link">Buka laporan <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-aset.html"><div class="module-card-top"><span class="module-icon">◇</span><span class="module-arrow">↗</span></div><p>MODUL</p><h3>Manajemen Aset</h3><span>Daftar dan kelola aset perusahaan.</span><b class="module-link">Buka modul <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-tagihan.html"><div class="module-card-top"><span class="module-icon">◷</span><span class="module-arrow">↗</span></div><p>MODUL</p><h3>Tagihan</h3><span>Pantau piutang, hutang, dan pelunasan.</span><b class="module-link">Buka modul <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-pengadaan.html"><div class="module-card-top"><span class="module-icon">↓</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Pengadaan</h3><span>Rangkuman pembelian dan supplier.</span><b class="module-link">Buka laporan <i>→</i></b></a>
+            <a class="module-card module-finance" href="keuangan-penjualan.html"><div class="module-card-top"><span class="module-icon">↑</span><span class="module-arrow">↗</span></div><p>LAPORAN</p><h3>Penjualan</h3><span>Penjualan dan detail dokumen.</span><b class="module-link">Buka laporan <i>→</i></b></a>
           </div>
         </section>
         <footer class="page-footer">© 2026 PT Bumi Surya Farm <span>Pratinjau dashboard · buka fitur untuk data aplikasi</span></footer>

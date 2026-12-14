@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d2b">
+  <title>Semester 1 2026 | Bumi Surya Farm</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="keuangan">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="publik.html"><img src="img/logo.png" alt="Bumi Surya Farm"><span>OPERASIONAL</span></a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a>
+        <a href="keuangan.html" data-nav="keuangan"><span class="nav-icon">▦</span>Keuangan</a>
+        <a href="perkebunan.html" data-nav="perkebunan"><span class="nav-icon">♧</span>Perkebunan</a>
+        <a href="petugas.html" data-nav="petugas"><span class="nav-icon">⌖</span>Petugas</a>
+        <a href="user.html" data-nav="user"><span class="nav-icon">☺</span>User</a>
+        <a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a>
+      </nav>
+      <div class="sidebar-bottom"><a class="nav-link" href="publik.html" data-action="logout"><span class="nav-icon">↪</span>Keluar</a><p>Prototipe HTML statis<br>Data ditampilkan sebagai contoh.</p></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-toggle" data-menu-toggle aria-label="Buka menu">☰</button><div class="breadcrumb">Bumi Surya Farm <span>/</span> Keuangan <span>/</span> Semester 1</div><div class="topbar-user"><span class="avatar">AF</span><span><b>Admin Finance</b><small>Administrator</small></span></div></header>
+      <div class="page-content">
+        <div class="page-heading"><div><p class="eyebrow">LAPORAN LABA RUGI</p><h1>Ringkasan Semester 1 (2026)</h1><p class="subheading">Januari – Juni 2026 · arsip dokumen dan transaksi kas.</p></div><button class="button button-outline" data-action="print">↓ <span>Unduh laporan</span></button></div>
+
+        <nav class="akun-tabs" aria-label="Fitur akuntansi">
+          <a href="keuangan.html">Ringkasan</a>
+          <a class="active" href="keuangan-laba-rugi.html">Laba Rugi</a>
+          <a href="keuangan-aset.html">Aset</a>
+          <a href="keuangan-tagihan.html">Tagihan</a>
+          <a href="keuangan-pengadaan.html">Pengadaan</a>
+          <a href="keuangan-penjualan.html">Penjualan</a>
+        </nav>
+        <nav class="akun-tabs sub" aria-label="Mode laporan laba rugi">
+          <a href="keuangan-kuartal.html">Dashboard Kuartal</a>
+          <a class="active" href="keuangan-semester-1.html">Semester 1</a>
+          <a href="keuangan-semester-2.html">Semester 2</a>
+          <a href="keuangan-laba-rugi.html">Hitung</a>
+        </nav>
+
+        <div class="notice"><span>ⓘ</span><p><b>Belum ada arsip dokumen.</b> Folder arsip hanya berisi dokumen Desember 2026, sehingga seluruh nilai Januari–Juni 2026 bernilai nol.</p></div>
+
+        <section class="stat-grid" aria-label="Ringkasan semester 1">
+          <article class="stat-card"><div class="stat-top"><span>Pendapatan</span><span class="stat-icon green">↙</span></div><strong>Rp 0</strong><small class="muted">0 dokumen penagihan</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pembelian / HPP</span><span class="stat-icon coral">↗</span></div><strong>Rp 0</strong><small class="muted">0 faktur pembelian</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Laba kotor</span><span class="stat-icon gold">◈</span></div><strong>Rp 0</strong><small class="muted">belum ada transaksi</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Laba bersih</span><span class="stat-icon blue">◉</span></div><strong>Rp 0</strong><small class="muted">beban belum tercatat</small></article>
+        </section>
+
+        <form class="akun-form" method="get" action="keuangan-semester-1.html">
+          <label>Tahun<input name="tahun" type="number" min="2000" max="2100" value="2026" style="width:8rem"></label>
+          <label>Semester<select name="semester"><option selected>Semester 1</option><option>Semester 2</option></select></label>
+          <button class="button button-primary" type="submit">Tampilkan</button>
+        </form>
+
+        <section class="panel table-panel">
+          <div class="panel-heading"><div><h2>Ringkasan bulanan</h2><p>Januari – Juni 2026</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>BULAN</th><th class="align-right">PENDAPATAN</th><th class="align-right">PEMBELIAN</th><th class="align-right">LABA KOTOR</th><th class="align-right">BEBAN</th><th class="align-right">LABA BERSIH</th></tr></thead>
+            <tbody>
+              <tr><td><b>Januari</b></td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td></tr>
+              <tr><td><b>Februari</b></td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td></tr>
+              <tr><td><b>Maret</b></td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td></tr>
+              <tr><td><b>April</b></td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td></tr>
+              <tr><td><b>Mei</b></td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td></tr>
+              <tr><td><b>Juni</b></td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td></tr>
+              <tr><td><b>TOTAL</b></td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td><td class="align-right">Rp 0</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <div class="akun-grid two" style="margin-top:16px">
+          <section class="panel"><div class="panel-heading"><div><h2>Dokumen periode</h2><p>Penagihan dan faktur final</p></div></div><p class="akun-empty">Tidak ada dokumen pada Januari–Juni 2026.</p></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Rincian beban</h2><p>Akun golongan Beban</p></div></div><p class="akun-empty">Belum ada beban tercatat di TransaksiKas.</p></section>
+        </div>
+
+        <section class="akun-note"><span>◇</span><div><b>Lanjutan periode</b><p>Data keuangan tersedia pada Semester 2. Buka <a class="akun-link" href="keuangan-semester-2.html">Ringkasan Semester 2</a> untuk melihat transaksi Desember 2026.</p></div></section>
+
+        <footer class="page-footer">© 2026 PT Bumi Surya Farm <span>Pratinjau akuntansi · Semester 1 2026</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

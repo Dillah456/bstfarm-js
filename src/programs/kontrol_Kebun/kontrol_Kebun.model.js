@@ -78,7 +78,7 @@ export async function daftarPohon({ status, q } = {}) {
     parameter.push(pola, pola);
   }
   const where = kondisi.length ? `WHERE ${kondisi.join(' AND ')}` : '';
-  const [pohon, statistik] = await Promise.all([
+  const [pohon, statistik, varietas, bulanan] = await Promise.all([
     query(
       `SELECT id, nama_varietas, status, lingkar_dahan, tinggi, ph, kelembapan,
               dokumentasi, longitude, lattitude, created_at, updated_at
@@ -87,17 +87,52 @@ export async function daftarPohon({ status, q } = {}) {
       parameter,
     ),
     query('SELECT status, COUNT(*) AS jumlah FROM pohon GROUP BY status'),
+    query(
+      `SELECT nama_varietas, COUNT(*) AS jumlah
+         FROM pohon
+        GROUP BY nama_varietas
+        ORDER BY jumlah DESC, nama_varietas ASC`,
+    ),
+    query(
+      `SELECT DATE_FORMAT(created_at, '%Y-%m') AS bulan, COUNT(*) AS jumlah
+         FROM pohon
+        GROUP BY bulan
+        ORDER BY bulan`,
+    ),
   ]);
+
   const perStatus = Object.fromEntries(STATUS_POHON.map((item) => [item, 0]));
   for (const item of statistik) perStatus[item.status] = Number(item.jumlah);
+  const total = Object.values(perStatus).reduce((jumlah, item) => jumlah + item, 0);
+
   return {
     pohon,
-    ringkasan: {
-      total: Object.values(perStatus).reduce((total, jumlah) => total + jumlah, 0),
-      perStatus,
+    ringkasan: { total, perStatus },
+    grafik: {
+      perStatus: STATUS_POHON.map((item) => ({ status: item, jumlah: perStatus[item] })),
+      perVarietas: varietas.map((item) => ({
+        nama_varietas: item.nama_varietas,
+        jumlah: Number(item.jumlah),
+      })),
+      perBulan: bulanan.map((item) => ({
+        bulan: item.bulan,
+        jumlah: Number(item.jumlah),
+      })),
     },
     filter: { status: status || null, q: q || null },
   };
+}
+
+export async function cariPohon(idMentah) {
+  const id = angka(idMentah, 'id pohon');
+  const [pohon] = await query(
+    `SELECT id, nama_varietas, status, lingkar_dahan, tinggi, ph, kelembapan,
+            dokumentasi, longitude, lattitude, created_at, updated_at
+       FROM pohon WHERE id = ?`,
+    [id],
+  );
+  if (!pohon) throw new ErrorTidakDitemukan(`Pohon #${id} tidak ditemukan`);
+  return pohon;
 }
 
 export async function tambahPohon(input = {}) {
@@ -125,4 +160,11 @@ export async function ubahPohon(idMentah, input = {}) {
     if (!pohon) throw new ErrorTidakDitemukan(`Pohon #${id} tidak ditemukan`);
   }
   return { id, ...data };
+}
+
+export async function hapusPohon(idMentah) {
+  const id = angka(idMentah, 'id pohon');
+  const hasil = await query('DELETE FROM pohon WHERE id = ?', [id]);
+  if (!hasil.affectedRows) throw new ErrorTidakDitemukan(`Pohon #${id} tidak ditemukan`);
+  return { terhapus: id };
 }

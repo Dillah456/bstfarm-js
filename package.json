@@ -1,22 +1,22 @@
 {
-  "name": "kebun-akuntansi",
-  "version": "0.1.0",
+  "name": "bst-farm",
+  "version": "0.2.0",
   "private": true,
+  "description": "Aplikasi web Node.js (Express) untuk operasional PT Bumi Surya Farm.",
   "type": "module",
+  "main": "src/server.js",
   "engines": {
     "node": ">=20.19"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "node src/app.js",
-    "legacy:dev": "node --watch --env-file=.env src/legacy-app.js"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "seed:users": "node scripts/seed-user.mjs",
+    "seed:pohon": "node scripts/seed-pohon.mjs"
   },
   "dependencies": {
     "express": "^5.1.0",
-    "mysql2": "^3.11.0",
-    "next": "^16.5.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "mysql2": "^3.11.0"
   }
 }

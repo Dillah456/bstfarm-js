@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visi, misi, profil, dan galeri konten PT Bumi Surya Farm.">
+  <title>Perusahaan | Bumi Surya Farm</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="publik-css/style.css">
+  <link rel="stylesheet" href="publik-css/profil.css">
+  <script src="publik-js/main.js" defer></script>
+  <script src="publik-js/gallery_konten.js" defer></script>
+</head>
+<body class="public-page">
+  <header class="public-header">
+    <a class="brand brand-light" href="publik.html" aria-label="Bumi Surya Farm, beranda">
+      <img src="img/logo.png" alt="Logo Bumi Surya Farm">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Buka navigasi">☰</button>
+    <nav class="public-nav" aria-label="Navigasi utama">
+      <a href="publik.html">Beranda</a><a href="perusahaan.html" aria-current="page">Perusahaan</a><a href="publik.html#operasional">Operasional</a>
+      <a href="publik.html#produk">Produk</a><a href="publik.html#kontak">Kontak</a><a href="publik.html#karir">Karir</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-light">PERUSAHAAN</span>
+        <h1>PT Bumi Surya Farm</h1>
+      </div>
+    </section>
+
+    <section class="section section-white" id="visi-misi">
+      <div class="container">
+        <h2>Visi dan misi</h2>
+        <div class="vm-grid">
+          <article class="vm-card">
+            <h3>Visi</h3>
+            <!-- ISI: tulis visi perusahaan di sini -->
+             <p>Menjadi perusahaan agro terintegrasi terdepan di Indonesia yang menghadirkan pertanian presisi berkelanjutan.</p>
+          </article>
+          <article class="vm-card">
+            <h3>Misi</h3>
+            <!-- ISI: tulis misi perusahaan di sini (boleh berupa <ul><li>…</li></ul>) -->
+             <p>1. Mengintegrasikan teknologi dalam rantai pertanian hulu–hilir.</p>
+             <p>2. Memberdayakan petugas lapangan dan karyawan lokal.</p>
+             <p>3. Menjaga kualitas produk dan keberlanjutan lingkungan.</p>
+
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="tentang-kami">
+      <div class="container">
+        <h2>Tentang kami</h2>
+        <!-- TODO: isi deskripsi singkat tentang perusahaan (1–2 paragraf) -->
+         <p>
+          Perusahaan agro terintegrasi yang menggabungkan Agri-Management, Agri-Input, dan Agri-Output untuk mendukung pertanian presisi dari hulu ke hilir. Setiap pohon memiliki ID digital yang dapat diverifikasi melalui scan QR tanpa aplikasi. 
+         </p>
+      </div>
+    </section>
+
+    <section class="section section-white" id="gallery-konten">
+      <div class="container">
+        <div class="section-heading">
+          <div><h2>Gallery konten</h2></div>
+        </div>
+        <div class="collage-wrap" data-gallery-konten data-src="api/konten"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="legalitas">
+      <div class="container">
+        <h2>Legalitas dan sertifikasi</h2>
+        <!-- KOSONG: bagian sertifikat diisi nanti -->
+         <p>Perusahaan berbadan hukum dan memiliki sertifikasi Good Agricultural Practices (GAP) serta sertifikasi organik.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer" id="kontak">
+    <div class="container footer-grid">
+      <div><a class="brand brand-light" href="publik.html"><img src="img/logo.png" alt="Logo Bumi Surya Farm"></a><p>Perkebunan terpadu, tumbuh berkelanjutan.</p></div>
+      <div><span class="footer-label">JELAJAHI</span><a href="perusahaan.html">Perusahaan</a><a href="publik.html#operasional">Operasional</a><a href="publik.html#produk">Produk</a></div>
+      <div><span class="footer-label">HUBUNGI</span><a href="mailto:info@bumisuryafarm.co.id">info@bumisuryafarm.co.id</a><span>Indonesia</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 PT Bumi Surya Farm</span></div>
+  </footer>
+</body>
+</html>

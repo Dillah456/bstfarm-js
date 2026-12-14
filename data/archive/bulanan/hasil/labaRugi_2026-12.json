@@ -1,0 +1,18 @@
+{
+  "tingkat": "bulanan",
+  "kunci": "2026-12",
+  "periode": {
+    "dari": "2026-12-01",
+    "sampai": "2026-12-31"
+  },
+  "pendapatan": 2090000,
+  "pembelian": 900000,
+  "labaKotor": 1190000,
+  "rincianBeban": [],
+  "totalBeban": 0,
+  "labaBersih": 1190000,
+  "jumlahDokumen": {
+    "penjualan": 2,
+    "pembelian": 1
+  }
+}

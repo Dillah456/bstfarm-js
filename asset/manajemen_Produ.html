@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d2b">
+  <title>Manajemen Produk | Bumi Surya Farm</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/manajemen.js" defer></script>
+</head>
+<body data-page="admin">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="publik.html"><img src="img/logo.png" alt="Bumi Surya Farm"><span>ADMINISTRASI</span></a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a>
+        <a href="keuangan.html" data-nav="keuangan"><span class="nav-icon">▦</span>Keuangan</a>
+        <a href="perkebunan.html" data-nav="perkebunan"><span class="nav-icon">♧</span>Perkebunan</a>
+        <a href="petugas.html" data-nav="petugas"><span class="nav-icon">⌖</span>Petugas</a>
+        <a href="user.html" data-nav="user"><span class="nav-icon">☺</span>User</a>
+        <a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a>
+      </nav>
+      <div class="sidebar-bottom"><a class="nav-link" href="publik.html" data-action="logout"><span class="nav-icon">↪</span>Keluar</a><p>Prototipe HTML statis<br>Data ditampilkan sebagai contoh.</p></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-toggle" data-menu-toggle aria-label="Buka menu">☰</button><div class="breadcrumb">Bumi Surya Farm <span>/</span> Admin <span>/</span> Manajemen Produk</div><div class="topbar-user"><span class="avatar avatar-dark">SA</span><span><b>Super Admin</b><small>Akses administrator</small></span></div></header>
+      <div class="page-content">
+        <div class="page-heading"><div><p class="eyebrow">PROGRAM · KATALOG</p><h1>Manajemen Produk</h1><p class="subheading">Siapkan payload produk untuk dikirim ke API katalog.</p></div><span class="date-pill">◷ &nbsp; Senin, 14 Desember 2026</span></div>
+
+        <nav class="akun-tabs" aria-label="Manajemen data">
+          <a href="admin.html">Admin</a>
+          <a class="active" href="manajemen_Produ.html">Produk</a>
+          <a href="manajemen_konten.html">Konten</a>
+          <a href="user.html">User</a>
+        </nav>
+
+        <div class="notice"><span>ⓘ</span><p><b>Endpoint disiapkan, pengiriman belum aktif di halaman statis.</b> Form menyusun JSON persis seperti kontrak API <code>POST /api/produk</code>. Data contoh <code>PRD-001</code> dipakai sebagai nilai awal.</p></div>
+
+        <div class="akun-grid two">
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Form produk</h2><p>Kunci payload mengikuti format API</p></div></div>
+            <form class="akun-fields" data-payload-form data-api="api/produk" data-preview="preview-produk" data-keys="ID,Nama_Produk,Availability,URL,Platform" method="post" action="manajemen_Produ.html">
+              <div class="sepasang">
+                <label>ID
+                  <input name="ID" data-payload-key="ID" value="PRD-001" required maxlength="40" autocomplete="off">
+                </label>
+                <label>Availability
+                  <select name="Availability" data-payload-key="Availability">
+                    <option selected>Tersedia</option>
+                    <option>Tidak Tersedia</option>
+                    <option>Habis</option>
+                    <option>Pre-Order</option>
+                  </select>
+                </label>
+              </div>
+              <label>Nama_Produk
+                <input name="Nama_Produk" data-payload-key="Nama_Produk" value="Durian Montong" required maxlength="150">
+              </label>
+              <div class="sepasang">
+                <label>Platform
+                  <input name="Platform" data-payload-key="Platform" placeholder="Marketplace / Instagram" maxlength="80" list="daftar-platform">
+                </label>
+                <label>URL
+                  <input name="URL" data-payload-key="URL" type="url" placeholder="https://..." maxlength="500">
+                </label>
+              </div>
+              <datalist id="daftar-platform"><option>Marketplace</option><option>Instagram</option><option>WhatsApp</option><option>Website</option></datalist>
+              <div class="akun-buttons">
+                <button class="button button-primary" type="submit">Kirim ke API</button>
+                <button class="button button-outline" type="button" data-copy-payload>Salin JSON</button>
+                <button class="button button-outline" type="reset">Reset</button>
+              </div>
+              <p class="form-feedback" data-form-message role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Payload JSON</h2><p>Pratinjau langsung dari isian form</p></div></div>
+            <p class="akun-endpoint"><span>POST</span><code>/api/produk</code></p>
+            <pre class="akun-json" id="preview-produk" data-payload-preview aria-label="Pratinjau payload JSON"></pre>
+            <p class="akun-hint">Nama kunci wajib sama: <code>ID</code>, <code>Nama_Produk</code>, <code>Availability</code>, <code>URL</code>, <code>Platform</code>. Kunci yang berbeda akan ditolak atau diabaikan.</p>
+          </section>
+        </div>
+
+        <section class="panel table-panel">
+          <div class="panel-heading"><div><h2>Produk terdaftar</h2><p>Contoh data awal dari arsip katalog</p></div><label class="search-box">⌕ <input type="search" placeholder="Cari produk..." data-table-search></label></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>NAMA PRODUK</th><th>AVAILABILITY</th><th>PLATFORM</th><th>URL</th><th>AKSI</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>PRD-001</b></td>
+                <td><b>Durian Montong</b><small>Contoh payload awal</small></td>
+                <td><span class="badge badge-green">Tersedia</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td><div class="akun-actions"><button type="button" data-action="demo" data-demo-message="Mode pratinjau: muat PRD-001 ke form lalu kirim lewat API.">Ubah</button><button type="button" class="danger" data-action="demo" data-demo-message="Mode pratinjau: hapus produk lewat API DELETE /api/produk/PRD-001.">Hapus</button></div></td>
+              </tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="panel table-panel" style="margin-top:16px">
+          <div class="panel-heading"><div><h2>Kontrak API</h2><p>Rute yang sudah disiapkan di program manajemen produk</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>METODE</th><th>ENDPOINT</th><th>KEGUNAAN</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-blue">GET</span></td><td><b>/api/produk</b></td><td>Membaca seluruh produk</td></tr>
+              <tr><td><span class="badge badge-green">POST</span></td><td><b>/api/produk</b></td><td>Tambah produk, atau ganti bila ID sudah ada</td></tr>
+              <tr><td><span class="badge badge-amber">PUT</span></td><td><b>/api/produk/:id</b></td><td>Ubah sebagian kolom produk</td></tr>
+              <tr><td><span class="badge badge-red">DELETE</span></td><td><b>/api/produk/:id</b></td><td>Hapus produk menurut ID</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="akun-note"><span>◇</span><div><b>Penyimpanan sementara</b><p>Program menyimpan katalog ke <code>data/manajemen/produk.json</code> karena tabel produk khusus belum ada di skema SQL. Saat API database siap, model dapat diganti tanpa mengubah payload halaman ini.</p></div></section>
+
+        <footer class="page-footer">© 2026 PT Bumi Surya Farm <span>Pratinjau admin · Manajemen Produk</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

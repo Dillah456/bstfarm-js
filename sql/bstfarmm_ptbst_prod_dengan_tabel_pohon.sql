@@ -345,6 +345,25 @@ CREATE TABLE users (
         ON UPDATE CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS `jadwal_tugas` (
+  `id` varchar(64) NOT NULL,
+  `kegiatan` varchar(150) NOT NULL,
+  `tanggal` date NOT NULL,
+  `jam_mulai` char(5) NOT NULL,
+  `jam_selesai` char(5) NOT NULL,
+  `blok` varchar(100) NOT NULL DEFAULT '',
+  `pohon_id` int(11) DEFAULT NULL,
+  `petugas` varchar(100) NOT NULL,
+  `catatan` varchar(1000) NOT NULL DEFAULT '',
+  `status` enum('MENUNGGU','BERJALAN','SELESAI','TERTUNDA','DIBATALKAN') NOT NULL DEFAULT 'MENUNGGU',
+  `dibuat_pada` timestamp NOT NULL DEFAULT current_timestamp(),
+  `diubah_pada` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_jadwal_tanggal` (`tanggal`),
+  KEY `idx_jadwal_status` (`status`),
+  KEY `idx_jadwal_pohon` (`pohon_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

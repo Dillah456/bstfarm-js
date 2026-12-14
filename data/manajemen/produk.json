@@ -1,0 +1,44 @@
+[
+  {
+    "ID": "PRD-001",
+    "Nama_Produk": "Durian Montong",
+    "Availability": "Tersedia",
+    "URL": "",
+    "Platform": ""
+  },
+  {
+    "ID": "PRD-002",
+    "Nama_Produk": "Durian Bawor",
+    "Availability": "Tersedia",
+    "URL": "",
+    "Platform": ""
+  },
+  {
+    "ID": "PRD-003",
+    "Nama_Produk": "Alpukat Mentega",
+    "Availability": "Tersedia",
+    "URL": "",
+    "Platform": ""
+  },
+  {
+    "ID": "PRD-004",
+    "Nama_Produk": "Alpukat Kendil",
+    "Availability": "Tersedia",
+    "URL": "",
+    "Platform": ""
+  },
+  {
+    "ID": "PRD-005",
+    "Nama_Produk": "Jambu Kristal",
+    "Availability": "Tersedia",
+    "URL": "",
+    "Platform": ""
+  },
+  {
+    "ID": "PRD-006",
+    "Nama_Produk": "Jambu Madu Deli",
+    "Availability": "Tersedia",
+    "URL": "",
+    "Platform": ""
+  }
+]

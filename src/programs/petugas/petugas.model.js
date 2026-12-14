@@ -1,27 +1,56 @@
 import { randomUUID } from 'node:crypto';
-import { bacaJadwalTugas, simpanJadwalTugas } from '../../lib/arsip.js';
+import { query } from '../../lib/db.js';
 import { ErrorInput, ErrorTidakDitemukan, angka, teks } from '../../lib/util.js';
 
 export const STATUS_TUGAS = ['MENUNGGU', 'BERJALAN', 'SELESAI', 'TERTUNDA', 'DIBATALKAN'];
 
-const KOLOM_TUGAS = [
-  'kegiatan',
-  'tanggal',
-  'jamMulai',
-  'jamSelesai',
-  'blok',
-  'pohonId',
-  'petugas',
-  'catatan',
-  'status',
-];
+let tabelSiap;
 
-let antrianSimpan = Promise.resolve();
+function pastikanTabel() {
+  tabelSiap ??= query(`
+    CREATE TABLE IF NOT EXISTS jadwal_tugas (
+      id varchar(64) NOT NULL,
+      kegiatan varchar(150) NOT NULL,
+      tanggal date NOT NULL,
+      jam_mulai char(5) NOT NULL,
+      jam_selesai char(5) NOT NULL,
+      blok varchar(100) NOT NULL DEFAULT '',
+      pohon_id int(11) DEFAULT NULL,
+      petugas varchar(100) NOT NULL,
+      catatan varchar(1000) NOT NULL DEFAULT '',
+      status enum('MENUNGGU','BERJALAN','SELESAI','TERTUNDA','DIBATALKAN') NOT NULL DEFAULT 'MENUNGGU',
+      dibuat_pada timestamp NOT NULL DEFAULT current_timestamp(),
+      diubah_pada timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+      PRIMARY KEY (id),
+      KEY idx_jadwal_tanggal (tanggal),
+      KEY idx_jadwal_status (status),
+      KEY idx_jadwal_pohon (pohon_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+  `);
+  return tabelSiap;
+}
 
-function dalamAntrian(aksi) {
-  const hasil = antrianSimpan.then(aksi, aksi);
-  antrianSimpan = hasil.catch(() => undefined);
-  return hasil;
+function keTugas(baris) {
+  return {
+    id: baris.id,
+    kegiatan: baris.kegiatan,
+    tanggal: String(baris.tanggal).slice(0, 10),
+    jamMulai: baris.jam_mulai,
+    jamSelesai: baris.jam_selesai,
+    blok: baris.blok ?? '',
+    pohonId: baris.pohon_id == null ? null : Number(baris.pohon_id),
+    petugas: baris.petugas,
+    catatan: baris.catatan ?? '',
+    status: baris.status,
+    dibuatPada: baris.dibuat_pada,
+    diubahPada: baris.diubah_pada,
+  };
+}
+
+async function pastikanPohon(id) {
+  if (id == null) return;
+  const [pohon] = await query('SELECT id FROM pohon WHERE id = ?', [id]);
+  if (!pohon) throw new ErrorInput(`Pohon #${id} tidak ditemukan`);
 }
 
 function tanggalValid(value) {
@@ -87,18 +116,41 @@ function cekRentangWaktu(tugas) {
   }
 }
 
-function urutkan(tugas) {
-  return tugas.sort((a, b) =>
-    a.tanggal.localeCompare(b.tanggal) || a.jamMulai.localeCompare(b.jamMulai));
-}
+const PETA_KOLOM = {
+  kegiatan: 'kegiatan',
+  tanggal: 'tanggal',
+  jamMulai: 'jam_mulai',
+  jamSelesai: 'jam_selesai',
+  blok: 'blok',
+  pohonId: 'pohon_id',
+  petugas: 'petugas',
+  catatan: 'catatan',
+  status: 'status',
+};
 
 export async function daftarTugas({ tanggal, status } = {}) {
   if (tanggal) tanggalValid(tanggal);
   if (status) statusValid(status);
-  const semua = await bacaJadwalTugas();
-  if (!Array.isArray(semua)) throw new Error('Jadwal&Tugas.json harus berisi array JSON');
-  const tugas = urutkan(semua.filter((item) =>
-    (!tanggal || item.tanggal === tanggal) && (!status || item.status === status)));
+  await pastikanTabel();
+  const kondisi = [];
+  const parameter = [];
+  if (tanggal) {
+    kondisi.push('tanggal = ?');
+    parameter.push(tanggal);
+  }
+  if (status) {
+    kondisi.push('status = ?');
+    parameter.push(status);
+  }
+  const where = kondisi.length ? `WHERE ${kondisi.join(' AND ')}` : '';
+  const baris = await query(
+    `SELECT id, kegiatan, tanggal, jam_mulai, jam_selesai, blok, pohon_id, petugas,
+            catatan, status, dibuat_pada, diubah_pada
+       FROM jadwal_tugas ${where}
+      ORDER BY tanggal, jam_mulai, id`,
+    parameter,
+  );
+  const tugas = baris.map(keTugas);
   const perStatus = Object.fromEntries(STATUS_TUGAS.map((item) => [item, 0]));
   for (const item of tugas) perStatus[item.status] = (perStatus[item.status] || 0) + 1;
   return {
@@ -111,14 +163,17 @@ export async function daftarTugas({ tanggal, status } = {}) {
 export async function tambahTugas(input = {}) {
   const data = normalisasi(input);
   cekRentangWaktu(data);
-  return dalamAntrian(async () => {
-    const semua = await bacaJadwalTugas();
-    if (!Array.isArray(semua)) throw new Error('Jadwal&Tugas.json harus berisi array JSON');
-    const now = new Date().toISOString();
-    const tugas = { id: randomUUID(), ...data, dibuatPada: now, diubahPada: now };
-    await simpanJadwalTugas([...semua, tugas]);
-    return tugas;
-  });
+  await pastikanPohon(data.pohonId);
+  await pastikanTabel();
+  const id = randomUUID();
+  await query(
+    `INSERT INTO jadwal_tugas
+       (id, kegiatan, tanggal, jam_mulai, jam_selesai, blok, pohon_id, petugas, catatan, status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [id, data.kegiatan, data.tanggal, data.jamMulai, data.jamSelesai, data.blok, data.pohonId, data.petugas, data.catatan, data.status],
+  );
+  const [baris] = await query('SELECT * FROM jadwal_tugas WHERE id = ?', [id]);
+  return keTugas(baris);
 }
 
 export async function ubahTugas(idMentah, input = {}) {
@@ -126,15 +181,17 @@ export async function ubahTugas(idMentah, input = {}) {
   if (!id || id.length > 64) throw new ErrorInput('id tugas tidak valid');
   const data = normalisasi(input, { parsial: true });
   if (!Object.keys(data).length) throw new ErrorInput('Tidak ada data tugas yang diubah');
-  return dalamAntrian(async () => {
-    const semua = await bacaJadwalTugas();
-    if (!Array.isArray(semua)) throw new Error('Jadwal&Tugas.json harus berisi array JSON');
-    const indeks = semua.findIndex((item) => item.id === id);
-    if (indeks < 0) throw new ErrorTidakDitemukan(`Tugas ${id} tidak ditemukan`);
-    const updated = { ...semua[indeks], ...data, diubahPada: new Date().toISOString() };
-    cekRentangWaktu(updated);
-    semua[indeks] = updated;
-    await simpanJadwalTugas(semua);
-    return updated;
-  });
+  await pastikanTabel();
+  const [lama] = await query('SELECT * FROM jadwal_tugas WHERE id = ?', [id]);
+  if (!lama) throw new ErrorTidakDitemukan(`Tugas ${id} tidak ditemukan`);
+  const gabungan = { ...keTugas(lama), ...data };
+  cekRentangWaktu(gabungan);
+  if (Object.hasOwn(data, 'pohonId')) await pastikanPohon(data.pohonId);
+  const kolom = Object.keys(data);
+  await query(
+    `UPDATE jadwal_tugas SET ${kolom.map((nama) => `${PETA_KOLOM[nama]} = ?`).join(', ')} WHERE id = ?`,
+    [...kolom.map((nama) => data[nama]), id],
+  );
+  const [baris] = await query('SELECT * FROM jadwal_tugas WHERE id = ?', [id]);
+  return keTugas(baris);
 }

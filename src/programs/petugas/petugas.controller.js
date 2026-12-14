@@ -16,3 +16,15 @@ router.post('/petugas/tugas', bungkus(async (req, res) =>
 
 router.patch('/petugas/tugas/:id', bungkus(async (req, res) =>
   res.json(await ubahTugas(req.params.id, req.body))));
+
+router.get('/api/petugas/tugas', bungkus(async (req, res) =>
+  res.json(await daftarTugas({
+    tanggal: req.query.tanggal || undefined,
+    status: req.query.status || undefined,
+  }))));
+
+router.post('/api/petugas/tugas', bungkus(async (req, res) =>
+  res.status(201).json(await tambahTugas(req.body))));
+
+router.patch('/api/petugas/tugas/:id', bungkus(async (req, res) =>
+  res.json(await ubahTugas(req.params.id, req.body))));

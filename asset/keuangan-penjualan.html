@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d2b">
+  <title>Laporan Penjualan | Bumi Surya Farm</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="keuangan">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="publik.html"><img src="img/logo.png" alt="Bumi Surya Farm"><span>OPERASIONAL</span></a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="admin.html" data-nav="admin"><span class="nav-icon">◇</span>Admin</a>
+        <a href="keuangan.html" data-nav="keuangan"><span class="nav-icon">▦</span>Keuangan</a>
+        <a href="perkebunan.html" data-nav="perkebunan"><span class="nav-icon">♧</span>Perkebunan</a>
+        <a href="petugas.html" data-nav="petugas"><span class="nav-icon">⌖</span>Petugas</a>
+        <a href="user.html" data-nav="user"><span class="nav-icon">☺</span>User</a>
+        <a href="publik.html" data-nav="publik"><span class="nav-icon">⌂</span>Halaman Publik</a>
+      </nav>
+      <div class="sidebar-bottom"><a class="nav-link" href="publik.html" data-action="logout"><span class="nav-icon">↪</span>Keluar</a><p>Prototipe HTML statis<br>Data ditampilkan sebagai contoh.</p></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-toggle" data-menu-toggle aria-label="Buka menu">☰</button><div class="breadcrumb">Bumi Surya Farm <span>/</span> Keuangan <span>/</span> Penjualan</div><div class="topbar-user"><span class="avatar">AF</span><span><b>Admin Finance</b><small>Administrator</small></span></div></header>
+      <div class="page-content">
+        <div class="page-heading"><div><p class="eyebrow">PROGRAM 5 · PENJUALAN</p><h1>Laporan Penjualan</h1><p class="subheading">Penjualan dan detail dokumen pelanggan.</p></div><button class="button button-outline" data-action="print">↓ <span>Unduh laporan</span></button></div>
+
+        <nav class="akun-tabs" aria-label="Fitur akuntansi">
+          <a href="keuangan.html">Ringkasan</a>
+          <a href="keuangan-laba-rugi.html">Laba Rugi</a>
+          <a href="keuangan-aset.html">Aset</a>
+          <a href="keuangan-tagihan.html">Tagihan</a>
+          <a href="keuangan-pengadaan.html">Pengadaan</a>
+          <a class="active" href="keuangan-penjualan.html">Penjualan</a>
+        </nav>
+
+        <div class="notice"><span>ⓘ</span><p><b>Mode pratinjau statis.</b> Nama produk mengikuti deskripsi dokumen arsip; master Barang perlu disinkronkan. Kedua penagihan belum memiliki Tagihan.</p></div>
+
+        <form class="akun-form" method="get" action="keuangan-penjualan.html">
+          <label>Dari<input name="dari" type="date" value="2026-12-01"></label>
+          <label>Sampai<input name="sampai" type="date" value="2026-12-31"></label>
+          <button class="button button-primary" type="submit">Tampilkan</button>
+          <span class="muted" style="font-size:9px">Dokumen: 2 penagihan final</span>
+        </form>
+
+        <section class="stat-grid" aria-label="Ringkasan penjualan">
+          <article class="stat-card"><div class="stat-top"><span>Jumlah dokumen</span><span class="stat-icon blue">◇</span></div><strong>2</strong><small class="muted">penagihan final</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total penjualan</span><span class="stat-icon green">↙</span></div><strong>Rp 2.090.000</strong><small class="muted">setelah diskon Rp 10.000</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Sisa tagihan</span><span class="stat-icon gold">◷</span></div><strong>Rp 2.090.000</strong><small class="muted">belum ada tagihan</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Tanpa tagihan</span><span class="stat-icon coral">!</span></div><strong>2 dokumen</strong><small class="muted">perlu diterbitkan</small></article>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-heading"><div><h2>Daftar PENAGIHAN</h2><p>Periode 01–31 Desember 2026</p></div><label class="search-box">⌕ <input type="search" placeholder="Cari penjualan..." data-table-search></label></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>NOMOR</th><th>TANGGAL</th><th>PELANGGAN</th><th class="align-right">TOTAL</th><th>STATUS TAGIHAN</th><th class="align-right">SISA</th></tr></thead>
+            <tbody>
+              <tr><td><b><a class="akun-link" href="keuangan-penjualan-detail.html">INV/2026/12/0001</a></b><small>PNJ-0001 · PENAGIHAN</small></td><td>01 Des 2026</td><td>Joko Tani</td><td class="align-right amount-in">Rp 1.500.000</td><td><span class="badge badge-amber">BELUM_ADA_TAGIHAN</span></td><td class="align-right">Rp 1.500.000</td></tr>
+              <tr><td><b>INV/2026/12/0002</b><small>PNJ-0002 · PENAGIHAN</small></td><td>05 Des 2026</td><td>Joko Tani</td><td class="align-right amount-in">Rp 590.000</td><td><span class="badge badge-amber">BELUM_ADA_TAGIHAN</span></td><td class="align-right">Rp 590.000</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <div class="akun-grid two" style="margin-top:16px">
+          <section class="panel table-panel">
+            <div class="panel-heading"><div><h2>Per pelanggan</h2><p>Nilai penjualan per pihak</p></div></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>PELANGGAN</th><th class="align-right">DOKUMEN</th><th class="align-right">TOTAL</th></tr></thead>
+              <tbody><tr><td>Joko Tani</td><td class="align-right">2</td><td class="align-right">Rp 2.090.000</td></tr></tbody>
+            </table></div>
+          </section>
+          <section class="panel table-panel">
+            <div class="panel-heading"><div><h2>Per produk</h2><p>Kuantitas dan nilai barang</p></div></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>PRODUK</th><th class="align-right">KUANTITAS</th><th class="align-right">NILAI</th></tr></thead>
+              <tbody><tr><td>Bibit alpukat</td><td class="align-right">140 unit</td><td class="align-right">Rp 2.090.000</td></tr></tbody>
+            </table></div>
+          </section>
+        </div>
+
+        <section class="panel table-panel">
+          <div class="panel-heading"><div><h2>Dokumen lain pada periode</h2><p>Tidak dihitung sebagai nilai penjualan</p></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>JENIS</th><th>DOKUMEN</th><th>TANGGAL</th><th class="align-right">JUMLAH</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-gray">Pesanan</span></td><td><b>SO/2026/12/0001</b><small>PNJ-0000</small></td><td>01 Des 2026</td><td class="align-right">1</td></tr>
+              <tr><td><span class="badge badge-blue">Pengiriman</span></td><td><b>DO/2026/12/0001</b><small>PNJ-0003</small></td><td>05 Des 2026</td><td class="align-right">1</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="akun-note"><span>◇</span><div><b>Catatan sinkronisasi</b><p>Hanya penagihan FINAL yang dihitung sebagai penjualan; pesanan dan pengiriman tidak dijumlahkan agar tidak ganda. Pelanggan harus ada di tabel Kontak dan barang di tabel Barang.</p></div></section>
+
+        <footer class="page-footer">© 2026 PT Bumi Surya Farm <span>Pratinjau akuntansi · Laporan Penjualan</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

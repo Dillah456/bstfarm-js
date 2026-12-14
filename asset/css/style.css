@@ -60,6 +60,14 @@ h1, h2, h3, p { margin-top: 0; }
 .button-light { background: #fff; color: var(--forest); }
 .button-ghost-light { border-color: rgba(255,255,255,.43); background: transparent; color: #fff; }
 .date-pill { padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: #5e6c62; font-size: 10px; }
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.page-actions .button { min-height: 38px; }
+.pohon-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pohon-filter { min-height: 31px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: #68746b; font-size: 9px; }
+.legend-dot.neutral { background: #9aa39c; }
+.chart-row > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart-empty { margin: auto; align-self: center; color: #879188; font-size: 10px; }
+code { padding: 1px 4px; border-radius: 4px; background: #f1f4f1; color: #536159; font-size: .92em; }
 .notice { display: flex; align-items: center; gap: 10px; margin-bottom: 19px; padding: 11px 14px; border: 1px solid #e8e8d2; border-radius: 7px; background: #fbfbf2; color: #766b3d; font-size: 10px; }
 .notice > span { font-size: 15px; }
 .notice p { margin: 0; line-height: 1.6; }
@@ -484,4 +492,62 @@ td small { display: block; margin-top: 4px; color: #a1a9a2; font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ── Akuntansi (halaman keuangan-*) ─────────────────────────── */
+.akun-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.akun-tabs a { display: inline-flex; min-height: 34px; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: #5d6961; font-size: 9px; font-weight: 600; }
+.akun-tabs a:hover { border-color: #b9c9bc; color: var(--green); }
+.akun-tabs a.active { border-color: var(--forest); background: var(--forest); color: #fff; }
+.akun-tabs.sub { margin-top: -7px; }
+.akun-tabs.sub a { min-height: 30px; font-weight: 500; }
+.akun-tabs.sub a.active { border-color: #cfe0d4; background: #e9f2ec; color: #256b45; }
+.akun-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 9px; margin: 0 0 16px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfb; }
+.akun-form.plain { margin: 14px 0 0; padding: 0; border: 0; background: transparent; }
+.akun-form label { display: grid; gap: 5px; color: #78847c; font-size: 9px; }
+.akun-form input, .akun-form select { min-height: 34px; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-size: 10px; }
+.akun-form button { min-height: 34px; }
+.akun-grid { display: grid; gap: 15px; margin-bottom: 16px; }
+.akun-grid.two { grid-template-columns: minmax(0,1.55fr) minmax(260px,1fr); }
+.akun-rows { display: grid; }
+.akun-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f3f1; color: #657168; font-size: 10px; }
+.akun-row:last-child { border-bottom: 0; }
+.akun-row b { color: #39463d; font-size: 10px; }
+.akun-row.total { margin-top: 2px; padding-top: 12px; border-top: 1px solid #dfe6e0; }
+.akun-row.total span, .akun-row.total b { font-family: var(--font-display); font-size: 14px; }
+.akun-kv { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.akun-kv > div { display: grid; gap: 4px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.akun-kv small { color: #89938b; font-size: 8px; letter-spacing: .06em; text-transform: uppercase; }
+.akun-kv b { color: #39463d; font-size: 12px; }
+.akun-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.akun-actions select { min-height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: #59665d; font-size: 9px; }
+.akun-actions button { min-height: 28px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: #46534a; font-size: 9px; cursor: pointer; }
+.akun-actions button:hover { border-color: #b9c9bc; color: var(--green); }
+.akun-actions button.danger { border-color: #f0d6d0; color: #a14837; }
+.akun-empty { margin: 0; padding: 22px 10px; color: #879188; font-size: 10px; text-align: center; }
+.akun-note { display: flex; align-items: flex-start; gap: 10px; margin-top: 15px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: #f8faf8; }
+.akun-note > span { color: #368157; font-size: 15px; }
+.akun-note b { font-size: 10px; }
+.akun-note p { margin: 4px 0 0; color: #7f8a81; font-size: 9px; line-height: 1.65; }
+.akun-link { color: var(--green); font-weight: 600; }
+.akun-fields { display: grid; gap: 11px; margin: 0 0 13px; }
+.akun-fields label { display: grid; gap: 5px; color: #78847c; font-size: 9px; }
+.akun-fields input, .akun-fields select { width: 100%; min-height: 37px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-size: 11px; }
+.akun-fields .sepasang { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.akun-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+.akun-endpoint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 11px; color: #7f8a81; font-size: 9px; }
+.akun-endpoint code { padding: 3px 8px; border-radius: 5px; background: #eaf5ee; color: #1f6b46; font-size: 9px; font-weight: 700; }
+.akun-json { margin: 0; padding: 15px; overflow-x: auto; border-radius: 8px; background: #10261b; color: #d7e7dc; font: 10px/1.75 Consolas, "Courier New", monospace; }
+.akun-hint { margin: 10px 0 0; color: #89938b; font-size: 9px; line-height: 1.7; }
+@media (max-width: 1000px) { .akun-grid.two { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .akun-kv { grid-template-columns: 1fr 1fr; }
+  .akun-tabs.sub { margin-top: -10px; }
+  .akun-actions { flex-basis: 100%; }
+}
+@media print {
+  .sidebar, .topbar, .akun-tabs, .menu-toggle, .page-heading .button, .search-box { display: none !important; }
+  .main-area { width: 100%; margin: 0; }
+  .page-content { max-width: none; padding: 0; }
+  .panel, .stat-card { break-inside: avoid; }
 }
